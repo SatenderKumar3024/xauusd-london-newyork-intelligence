@@ -1,24 +1,22 @@
-# Architecture-first delivery roadmap
+# Delivery roadmap and release gates
 
-[Home](README.md) · [Compatibility gate](docs/traceability.md)
+[Home](README.md) · [Compatibility gate](docs/traceability.md) · [Offline preview guide](docs/offline-preview.md)
 
-These are engineering acceptance gates, not claims of implementation, scheduled work or market authorization.
+| Milestone | Deliverable | State |
+|---|---|---|
+| M0 | Visual architecture, diagrams and source traceability | Complete at documentation scope; SVG XML and link tests provided |
+| M1 | Matching LN-01/02/03 V1.2 and LN-05 V1.2 P2 | Blocked: authoritative compatible source modules absent; LN-06 optional |
+| M2 | Offline controller and configuration | Preview state machine implemented; production typed configuration blocked |
+| M3 | Evidence register and session engine | Preview local records, comparable conflict detection, timing and coverage implemented; field-level source contracts and actual data validation outstanding |
+| M4 | Authorized retrieval interfaces | Local channel permission checks implemented; external adapters deliberately disabled |
+| M5 | Analysis, math and governance | Preview alignment, exact-decimal geometry, supplied dual-gate and same-version manager/CRM assertions implemented; actual specialist research, trigger verification and complete production gate derivation not implemented |
+| M6 | Typed frozen handoff and PDF renderer | Preview canonical hash and synthetic HTML implemented; incompatible LN-H/1.1 and production PDF blocked |
+| M7 | Integration, security and release | Automated preview tests and artifacts configured; full production release blocked |
 
-| Milestone | Deliverable | Acceptance criterion | State |
-|---|---|---|---|
-| M0 | Private repository, visual architecture, runtime sequences, source traceability | Exact remote file verification; documented conflicts | Documentation foundation |
-| M1 | Reconcile matching LN V1.2 specifications and controller | Approved matching LN-01/02/03/04 P2/05 P2; optional LN-06 explicitly scoped | Blocked by source versions |
-| M2 | Offline run controller and configuration | Deny-by-default authorization tests; deterministic state transitions | Planned |
-| M3 | Evidence register and session engine | Exact source identity, normalized times, DST, missing/conflict fixtures | Planned |
-| M4 | Authorized retrieval interfaces | Read-only capabilities, explicit mode guards, manifest coverage, bounded fallback tested without real account writes | Planned |
-| M5 | Analytical roles, math and risk governance | Exact arithmetic, source dependence, two freshness barriers, gate/veto and same-version tests | Planned |
-| M6 | Typed frozen handoff and report renderer | Compatible schema, canonical hash, P2 seven-page synthetic fixtures, numerical and visual QA | Planned |
-| M7 | Integration, security and acceptance | All required synthetic production scenarios and actual reviewed results; no unverified release | Planned |
+## Safe implementation boundary
 
-## Recommended implementation order after M1
+The local Python preview is deliberately separate from the earlier and later production contract families. No market calls, broker writes, automatic research, empirical forecasts or real trading outputs. All example prices and dates are synthetic fixtures. The renderer only accepts intact preview packets marked synthetic with no market verdict.
 
-Configuration and authorization must precede adapters. Evidence qualification and the session clock precede specialist assessments. Pure deterministic mathematical functions and gate evaluators precede orchestration. Frozen packet validation precedes the renderer. Start with local synthetic fixtures; no market retrieval or trading activation is required to develop these components.
+## Remaining production acceptance
 
-## Release boundary
-
-No Python runtime, market-data connection, test suite, CI workflow, financial decision or PDF generator is included in the initial architecture foundation. No version tag or stable release is warranted. User-authorized repository creation does not authorize the future research workflow.
+Obtain matching approved specifications; implement and independently validate field-level source registries, actual read-only adapters and permissions; derive gates and review records from qualified evidence; implement the exact typed handoff; render and inspect actual P2 seven-page fixtures with Q40 external delivery linkage; review security and reproducibility. Public repository visibility requires GitHub's own authorization and verification. Do not relabel a preview as a stable release.

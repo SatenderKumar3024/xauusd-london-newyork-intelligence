@@ -18,7 +18,7 @@ No uploaded example activation command was executed. Source documents were treat
 
 ## Requirements matrix
 
-All rows are documented, not implemented or runtime-tested. The architecture documentation is independently useful while the mixed-version gate remains blocked.
+All rows describe production requirements. The [offline preview](offline-preview.md) implements an isolated subset of R01, R02, R03, R04, R06, R07, R08, R09, R10 and R15 with synthetic tests; no row is claimed fully production-accepted. The mixed-version gate remains blocked.
 
 | Requirement | Source | Planned ownership | Evidence / future acceptance |
 |---|---|---|---|
@@ -48,8 +48,8 @@ All rows are documented, not implemented or runtime-tested. The architecture doc
 | C04 | Earlier reference session and freshness defaults vs later LN-specific configuration, eligibility and deadline metadata | Current approval or time scope could be wrong | Do not inherit values without matching approved LN configuration |
 | C05 | LN-06 is optional in SRC05; not supplied | Optional functionality cannot be asserted | Document absent; no invented requirements |
 
-These are findings, not authorization to revise the financial rules. Preserve both families and require a compatible approved release set before market-running implementation. No empirical signal, score, backtest, packet, chart or PDF has been generated.
+These are findings, not authorization to revise the financial rules. Preserve both families and require a compatible approved release set before market-running implementation. No empirical signal, score, backtest or production packet/PDF has been generated. The offline preview creates explicitly synthetic fixture output only.
 
 ## Verification status
 
-Repository content and links can be verified at the architecture phase. Runtime authorization, data adapters, math, session engine, financial governance and PDF rendering require actual implementation and fixtures. Mermaid diagrams are editable source; rendered appearance must be inspected separately before claiming visual acceptance.
+Repository link targets and SVG XML are checked by automated preview tests. Offline authorization, timing, evidence, mathematics and supplied fixture governance have dedicated tests. Actual adapters, full production analytical orchestration, typed LN handoff and P2 rendering remain outstanding. Rendered visual appearance still needs independent inspection.
