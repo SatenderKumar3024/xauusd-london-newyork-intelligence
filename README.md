@@ -6,6 +6,14 @@
 
 [Architecture](docs/architecture.md) · [Runtime diagrams](#four-detailed-runtime-views) · [Evidence system](docs/evidence.md) · [Mathematical governance](docs/governance.md) · [Report architecture](docs/reporting.md) · [Requirements and compatibility](docs/traceability.md) · [Roadmap](ROADMAP.md)
 
+## Visual evidence-flow demonstration
+
+[![Illustrative evidence packet moving through the proposed workflow](docs/assets/evidence-motion.svg)](docs/demo/evidence-flow.html)
+
+[Open the interactive demo source](docs/demo/evidence-flow.html) · [Original diagram definitions](docs/diagram-source.md)
+
+**Demo only.** Download `docs/demo/evidence-flow.html` using GitHub's download control and open it in a local browser for Play, Pause, Next and Reset controls. No network requests or market data are used. The interactive demonstration stops at the current module-compatibility blocker; report rendering is shown only as a conditional future stage. The SVG loop is conceptual; animation depends on the image viewer. All eleven architecture views below and in the documentation are standalone clickable SVGs, avoiding reliance on GitHub's Mermaid renderer.
+
 ## What this project solves
 
 A manual gold trader needs to distinguish actual observations from inference, stale data from current information, strategic bias from valid conditional plans, and plans from current entry eligibility. The proposed system organizes evidence for the date-specific London–New York overlap, qualifies sources, supports disciplined analytical review and produces a dated research document. The trader alone decides whether to trade, size a position or execute any order.
@@ -14,41 +22,9 @@ A manual gold trader needs to distinguish actual observations from inference, st
 
 ## System overview
 
-~~~mermaid
-flowchart TD
-    U["Manual user authorization"] --> A["Session controller - run ID and date"]
-    A --> M["01A manual evidence"]
-    A --> W{"Public website stage authorized?"}
-    W -->|Yes| P["01B public evidence"]
-    M --> RA["Repository A - distinct provenance"]
-    P --> RA
-    RA --> F{"Explicit final authorization?"}
-    F -->|No| S["Standby - no final analysis"]
-    F -->|Yes| B["02 authorized read-only MCP evidence"]
-    RA --> Q["E01-E20 qualification"]
-    B --> Q
-    Q --> Q1["Freshness checkpoint 1 - Q1"]
-    Q1 --> T["T3-T8 / S01-S09 / D01-D10"]
-    T --> C["CEMM and CQMDM independent reviews"]
-    C --> Q2["Checkpoint 2 - Q2 and affected revalidation"]
-    Q2 --> R["CRM final risk review - G01-G16"]
-    R --> H["T10 audit - frozen H01-H16"]
-    H --> V{"Compatible render contract?"}
-    V -->|Yes| PDF["Seven-page PDF and actual Q40 delivery audit"]
-    V -->|No| X["Explicit compatibility blocker or safe partial handoff"]
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef data fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef logic fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
-    classDef control fill:#fef3c7,stroke:#d97706,color:#451a03
-    classDef out fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    class U,M,P,B input
-    class RA,Q,Q1,Q2 data
-    class T,C logic
-    class A,W,F,R,V control
-    class H,PDF out
-    class X err
-~~~
+[![Proposed end-to-end research architecture](docs/assets/system-overview.svg)](docs/assets/system-overview.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](docs/diagram-source.md).</sub>
 
 Click the documentation links below for the responsibilities, inputs, outputs, errors and acceptance conditions of each component.
 
@@ -56,121 +32,33 @@ Click the documentation links below for the responsibilities, inputs, outputs, e
 
 ### 01 - Authorization and evidence intake
 
-~~~mermaid
-sequenceDiagram
-    autonumber
-    actor U as User
-    participant C as Run controller
-    participant E as E01-E20
-    participant A as Repository A
-    participant W as Public web
-    U->>C: Initialize distinct daily run
-    C-->>U: Acknowledge standby; no retrieval
-    loop Manually supplied batches
-        U->>C: Evidence files or links
-        C->>E: Local inspection only
-        E->>A: Raw and qualified records, pending URLs
-        C-->>U: Compact acknowledgement and limitations
-    end
-    opt Explicit website-only authorization
-        U->>C: Authorize Mode W
-        C->>W: Applicable public field requests
-        W-->>E: Actual data or blocker
-        E->>A: Add distinct 01B provenance
-        C-->>U: Return to standby
-    end
-~~~
+[![Authorization and evidence intake sequence](docs/assets/sequence-01-intake.svg)](docs/assets/sequence-01-intake.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](docs/diagram-source.md).</sub>
 
 [Evidence processing and authorization rules](docs/evidence.md). Embedded example commands never authorize retrieval.
 
 ### 02 - Final retrieval and financial assessment
 
-~~~mermaid
-sequenceDiagram
-    autonumber
-    actor U as User
-    participant C as Controller
-    participant A as Repository A
-    participant B as MCP Repository B
-    participant E as Evidence qualification
-    participant S as Nine specialists
-    U->>C: Explicit final authorization
-    C->>A: Recover available records and freeze manifest
-    C->>B: Authorized read-only field requests
-    B-->>E: Data, timestamps and retrieval dispositions
-    A-->>E: Manual and website evidence
-    E->>B: Checkpoint 1 relevant refresh
-    B-->>E: Actual response or blocker
-    E->>E: Reconcile, quarantine, qualify and freeze Q1
-    E-->>S: Q1 plus gaps and conflicts
-    S->>S: T3-T8 context, assessments, adversarial review and scenarios
-    S-->>C: S01-S09, D01-D10 and qualified candidate proposals
-~~~
+[![Final retrieval and specialist assessment sequence](docs/assets/sequence-02-research.svg)](docs/assets/sequence-02-research.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](docs/diagram-source.md).</sub>
 
 [Component architecture and task pipeline](docs/architecture.md). Roles are logical responsibilities, not a claim of independently deployed agents.
 
 ### 03 - Independent managers, freshness and risk
 
-~~~mermaid
-sequenceDiagram
-    autonumber
-    participant T as Candidate assessment
-    participant M as CEMM
-    participant Q as CQMDM
-    participant F as Checkpoint 2
-    participant R as CRM
-    participant A as Final audit
-    T->>M: Q1 strategic thesis and alternatives
-    T->>Q: Q1 exact plan geometry and evidence
-    M-->>F: Initial independent assessment
-    Q-->>F: Initial independent mathematical review
-    F->>F: Actual refresh, delta and affected dependencies
-    alt Material change
-        F->>T: Revalidate affected tasks using Q2
-        T->>M: Revised candidate and evidence
-        T->>Q: Revised calculations and evidence
-    else No material change
-        F->>F: Retain unaffected results
-    end
-    M-->>R: Final strategic vote and plan version
-    Q-->>R: Final mathematical vote and plan version
-    F-->>R: Final qualified evidence and blockers
-    R->>R: Check G01-G15 then G16
-    R-->>A: Risk disposition and one verdict
-    A->>A: Q01-Q39 checks and freeze H01-H16
-~~~
+[![Managers and Q2 risk review sequence](docs/assets/sequence-03-governance.svg)](docs/assets/sequence-03-governance.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](docs/diagram-source.md).</sub>
 
 [Mathematical calculations, gate matrix and decision authority](docs/governance.md). A plan approval is not current execution permission. CRM veto cannot be overridden by scores.
 
 ### 04 - Frozen handoff, seven-page report and audit
 
-~~~mermaid
-sequenceDiagram
-    autonumber
-    participant A as Analytical snapshot
-    participant V as Contract validator
-    participant R as PDF renderer
-    participant Q as Final-file QA
-    actor U as User
-    A->>V: Frozen H01-H16, versions and evidence references
-    V->>V: Verify compatible schema and cross-field consistency
-    alt Incompatible or unsafe packet
-        V-->>U: Exact blocker or coherent restricted handoff
-    else Compatible validated packet
-        V->>R: Canonical read-only render input
-        R->>R: Lay out seven A4 portrait pages
-        R->>Q: Immutable candidate PDF bytes
-        Q->>Q: Recalculate values and inspect every rendered page
-        alt Layout defect
-            Q-->>R: Correct layout only and rerender
-        else Material analytical defect
-            Q-->>A: Block affected claim; authorized revalidation only
-        else Final checks pass
-            Q-->>U: PDF and separate Q40 delivery record
-        end
-    end
-    Note over A,R: No third market refresh during rendering
-~~~
+[![Frozen handoff and report audit sequence](docs/assets/sequence-04-report.svg)](docs/assets/sequence-04-report.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](docs/diagram-source.md).</sub>
 
 [Report page map, immutable handoff and version conflict](docs/reporting.md). No fake PDF or fabricated chart data.
 
