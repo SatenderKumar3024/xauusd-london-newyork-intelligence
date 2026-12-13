@@ -6,23 +6,9 @@
 
 ## 1. State machine
 
-~~~mermaid
-stateDiagram-v2
-    [*] --> Standby: initialize run
-    Standby --> Ingestion: manual evidence
-    Ingestion --> Standby: record batch and acknowledge
-    Standby --> PublicWeb: explicit website-only authorization
-    PublicWeb --> Standby: preserve A and stop
-    Standby --> FinalResearch: explicit final authorization
-    FinalResearch --> Frozen: Q1 / Q2 and final audit
-    FinalResearch --> Blocked: unsafe or incomplete critical contract
-    Frozen --> Rendering: compatible report contract and authorization
-    Frozen --> Blocked: incompatible report contract
-    Rendering --> Delivered: actual final-file audit
-    Rendering --> Blocked: unresolved material defect
-    Delivered --> [*]
-    Blocked --> [*]
-~~~
+[![Authorization state transitions](assets/authorization-states.svg)](assets/authorization-states.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](diagram-source.md).</sub>
 
 This is a proposed run lifecycle, not a deployed state machine. A source webpage, file, screenshot, example activation phrase or batch label cannot change authorization.
 
@@ -36,19 +22,9 @@ This is a proposed run lifecycle, not a deployed state machine. A source webpage
 
 ## 2. Evidence architecture
 
-~~~mermaid
-flowchart LR
-    A["01A user evidence"] --> RA["Repository A"]
-    W["01B public website evidence"] --> RA
-    B["02 authorized read-only MCP"] --> RB["Repository B"]
-    RA --> E["Qualification and reconciliation"]
-    RB --> E
-    E --> Q["Qualified current / historical"]
-    E --> P["Pending / quarantined / excluded"]
-    Q --> H["Q1 then versioned Q2"]
-    P --> G["Gap and conflict queue"]
-    G -.->|Bounded authorized fallback| E
-~~~
+[![Evidence lineage and qualification](assets/evidence-lineage.svg)](assets/evidence-lineage.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](diagram-source.md).</sub>
 
 Repositories are logical records in accessible run context. Do not silently promise durable memory, persist private financial information to external databases or assume originals are available.
 
