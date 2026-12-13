@@ -60,32 +60,9 @@ Statistical validation requires a real defined completed sample: win rate=wins/N
 
 ## 4. Manager architecture
 
-~~~mermaid
-flowchart TD
-    E["Qualified Q1 evidence"] --> S["S01-S09 and D01-D10"]
-    S --> P["Competing independently qualified plans"]
-    P --> M["CEMM strategic review"]
-    P --> Q["CQMDM independent mathematical review"]
-    M --> F["Freshness checkpoint 2"]
-    Q --> F
-    F --> X{"Material changes?"}
-    X -->|Yes| D["Version Q2 and revalidate affected tasks and votes"]
-    X -->|No| R["CRM independent final risk review"]
-    D --> R
-    R --> V{"Mandatory current gates and same-version votes"}
-    V -->|Pass| L["Directional research classification if all conditions met"]
-    V -->|Resolvable pending| W["WAIT FOR CONFIRMATION"]
-    V -->|Hard failure or veto| N["NO TRADE for affected candidate"]
-    L --> H["Frozen analytical decision"]
-    W --> H
-    N --> H
-    classDef control fill:#fef3c7,stroke:#d97706,color:#451a03
-    classDef result fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    class F,X,R,V control
-    class L,H result
-    class N err
-~~~
+[![Final decision governance](assets/decision-governance.svg)](assets/decision-governance.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](diagram-source.md).</sub>
 
 CEMM considers strategic evidence and competing hypotheses; CQMDM independently recomputes geometry and supported statistics; CRM audits risk after Q2 and revised manager decisions. No majority or positive alignment overrides risk. A separately qualified alternative can be evaluated on its own merits.
 

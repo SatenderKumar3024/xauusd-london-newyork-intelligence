@@ -39,33 +39,9 @@ This logical map is not a valid LN-H/1.1 packet. The LN-04 V1.2 P2 source requir
 
 ## 3. Seven-page P2 visual architecture
 
-~~~mermaid
-flowchart TB
-    F["Compatible frozen LN-H/1.1"] --> C["LN04-CANON/1 read-only canonical input"]
-    C --> P1["P1 Navy and Gold - title"]
-    C --> P2["P2 Night Desk - analyst review"]
-    C --> P3["P3 Night Desk - bias and timeframes"]
-    C --> P4["P4 Institutional Light - macro, calendar, session OHLC table"]
-    C --> P5["P5 Clean Analytic White - liquidity and evidence"]
-    C --> P6["P6 Institutional Light - price map and order flow"]
-    C --> P7["P7 Clean Analytic White - M5 execution and final verdict"]
-    P1 --> Q["Seven A4 pages - final-file QA"]
-    P2 --> Q
-    P3 --> Q
-    P4 --> Q
-    P5 --> Q
-    P6 --> Q
-    P7 --> Q
-    Q --> D["Separate Q40 delivery record and PDF byte hash"]
-    classDef navy fill:#0b1426,stroke:#d4a72c,color:#fff
-    classDef night fill:#172033,stroke:#64748b,color:#fff
-    classDef light fill:#e2e8f0,stroke:#64748b,color:#172554
-    classDef clean fill:#fff,stroke:#c9a227,color:#111827
-    class P1 navy
-    class P2,P3 night
-    class P4,P6 light
-    class P5,P7 clean
-~~~
+[![Seven-page PDF architecture](assets/report-pages.svg)](assets/report-pages.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](diagram-source.md).</sub>
 
 | Page | P2 presentation | Major source fields |
 |---|---|---|

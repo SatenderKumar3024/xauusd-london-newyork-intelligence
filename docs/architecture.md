@@ -6,27 +6,9 @@
 
 ## 1. Layered system
 
-~~~mermaid
-flowchart TB
-    U["User - explicit authorization"] --> C["Control plane: run, scope, date, permissions"]
-    C --> I["Input plane: manual / public / read-only connected routes"]
-    I --> E["Evidence plane: E01-E20, lineage, manifest, exclusions"]
-    E --> A["Analytical plane: T0-T10, nine specialists, ten domains"]
-    A --> G["Governance plane: managers, freshness, risk gates"]
-    G --> H["Immutable analytical packet"]
-    H --> R["Presentation plane: canonical render and delivery audit"]
-    G -.->|Affected-task revalidation only| A
-    classDef ctrl fill:#fef3c7,stroke:#d97706,color:#451a03
-    classDef data fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef process fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef logic fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
-    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class C,G ctrl
-    class U,I data
-    class E process
-    class A logic
-    class H,R output
-~~~
+[![Layered component architecture](assets/layered-architecture.svg)](assets/layered-architecture.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](diagram-source.md).</sub>
 
 ## 2. Component responsibility matrix
 
@@ -50,22 +32,9 @@ Proposed module boundaries below are responsibilities, not existing source-code 
 
 ## 3. T0–T10 dependency graph
 
-~~~mermaid
-flowchart TD
-    T0["T0 recover run and freeze manifest"] --> T1["T1 acquire authorized data"]
-    T1 --> T2["T2 qualify and checkpoint 1"]
-    T2 --> T3["T3 sessions, macro and intermarket"]
-    T2 --> T4["T4 technical, liquidity and quantitative evidence"]
-    T3 --> T5["T5 nine specialists"]
-    T4 --> T5
-    T5 --> T6["T6 adversarial review"]
-    T6 --> T7["T7 agreement and domain dashboard"]
-    T7 --> T8["T8 independently qualified scenarios"]
-    T8 --> T9["T9 managers, Q2, CRM"]
-    T9 --> T10["T10 audit and freeze"]
-    T9 -.->|Material change| T3
-    T9 -.->|Affected evidence| T4
-~~~
+[![T0–T10 dependency graph](assets/task-dependencies.svg)](assets/task-dependencies.svg)
+
+<sub>Click the diagram for its full-size view. [Editable diagram definitions](diagram-source.md).</sub>
 
 T3 and T4 may run in parallel only when actual tools support it. Otherwise execute sequentially. Q1 is the evidence barrier before votes. At Q2, version changed evidence and recompute downstream dependencies only. Do not claim background execution, actual parallelism or independent human specialists without evidence.
 
