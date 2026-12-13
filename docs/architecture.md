@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Evidence](evidence.md) · [Governance](governance.md) · [Reporting](reporting.md)
 
-**Status: proposed architecture.** The source documents specify role-based research in a conversation, not a deployed multi-agent service. Logical repositories A and B refer to evidence within accessible run context, not actual external databases.
+**Status: production architecture proposed.** An isolated executable subset is described in the [offline preview guide](offline-preview.md). The source documents specify role-based research in a conversation, not a deployed multi-agent service. Logical repositories A and B refer to evidence within accessible run context, not actual external databases.
 
 ## 1. Layered system
 
@@ -60,4 +60,4 @@ These are design review lenses, not actual agents.
 - Final packet is incompatible: do not transform legacy fields into a typed release silently. Stop unsafe presentation.
 - Renderer finds a layout error: correct layout; analytical inconsistency requires authorized revalidation and a new snapshot.
 
-No deployment exists yet. A future local CLI could expose deterministic configuration and offline validation first; integration and report production remain blocked by the [version reconciliation gate](traceability.md).
+No production deployment exists. The [offline CLI preview](offline-preview.md) exposes local deterministic primitives; integration and production report generation remain blocked by the [version reconciliation gate](traceability.md).

@@ -2,9 +2,35 @@
 
 **Manual research · Evidence engineering · Quantitative decision governance · Institutional reporting**
 
-> **Architecture foundation — not a live engine.** This repository documents the intended workflow from five supplied specifications. No financial data adapters, automated analysts, live trading, report generator or empirical results are implemented. No market research is activated by opening this repository.
+> **Offline research preview — not a live engine.** The architecture now includes executable local authorization, reference-session timing, evidence records, mathematical and risk checks, and a deterministic synthetic JSON/HTML report. Actual data retrieval, analyst assessments and the compatible LN V1.2 production PDF remain blocked. No market research is activated by opening this repository.
 
 [Architecture](docs/architecture.md) · [Runtime diagrams](#four-detailed-runtime-views) · [Evidence system](docs/evidence.md) · [Mathematical governance](docs/governance.md) · [Report architecture](docs/reporting.md) · [Requirements and compatibility](docs/traceability.md) · [Roadmap](ROADMAP.md)
+
+## Run the offline research preview
+
+![Offline preview CI](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/actions/workflows/ci.yml/badge.svg)
+
+The Python package implements an isolated preview contract, **OFFLINE-PREVIEW/1**, rather than inventing the missing LN-H/1.1 schema. It requires Python 3.11 or later and has no third-party runtime dependencies.
+
+~~~bash
+python -m venv .venv
+# Activate the environment for your shell
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python -m ln_intelligence.demo --output output/demo.json --html output/demo.html
+~~~
+
+Open the generated HTML locally. JSON contains the deterministic event history, earlier-Master reference overlap, illustrative evidence coverage and geometry, and snapshot hash. No live quotes, directional market verdict or production PDF is generated. [Implementation guide](docs/offline-preview.md) · [Test and artifact runs](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/actions/workflows/ci.yml)
+
+| Executable component | Source |
+|---|---|
+| Authorization and two-stage review barrier | [controller.py](src/ln_intelligence/controller.py) |
+| Reference timezone/session calculations | [sessions.py](src/ln_intelligence/sessions.py) |
+| Local evidence register and coverage | [evidence.py](src/ln_intelligence/evidence.py) |
+| Decimal geometry, alignment and supplied risk-review checks | [governance.py](src/ln_intelligence/governance.py) |
+| Preview hash and incompatible-schema rejection | [snapshot.py](src/ln_intelligence/snapshot.py) |
+| Reproducible synthetic run and report | [demo.py](src/ln_intelligence/demo.py), [report.py](src/ln_intelligence/report.py) |
+| Core and visual regression tests | [tests/](tests/) |
 
 ## Visual evidence-flow demonstration
 
@@ -88,4 +114,4 @@ These formulas are design contracts from the earlier analytical module, not calc
 
 The supplied initialization module is Master Prompt 01 V3.1; website and analytical modules are earlier Master Prompts 02 and 03 V1.0; the supplied controller references Prompt 04 V2.0. The supplied renderer is instead LN-04 V1.2 P2, requiring matching LN-01/02/03 and LN-05 P2, with LN-06 optional. The earlier logical H01-H16 handoff is not evidence of compatibility with the later typed LN-H/1.1 interface. No silent schema alias, new decision rule, or claim of release readiness is allowed.
 
-The repository is private by default. Source prompts are not copied verbatim: this avoids exposing personal workflow details or private source URLs. No data retrieval, credentials, trading order, alerts, background monitoring or external data persistence is performed by this documentation. The project requires an explicit implementation phase and matching release specifications before a functional market run.
+Source prompts are not copied verbatim: this avoids exposing personal workflow details or private source URLs. No external data retrieval, credentials, trading order, alerts or background monitoring is performed by the preview. The missing matching specifications, actual adapter implementations and production validation are still required before a functional market run. See [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md).

@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Architecture](architecture.md) · [Governance](governance.md)
 
-**Design only.** Derived from Master 01 V3.1, Master 02 V1.0 and Master 03 V1.0. External access remains user-authorized and permission-limited.
+**Production design.** A subset of local state, numeric evidence and family coverage checks is implemented in the [offline preview](offline-preview.md). Derived from Master 01 V3.1, Master 02 V1.0 and Master 03 V1.0. External access remains user-authorized and permission-limited.
 
 ## 1. State machine
 
