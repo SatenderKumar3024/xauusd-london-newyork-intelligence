@@ -25,7 +25,7 @@ def decimal_string(value: str) -> Decimal:
         result = Decimal(value)
     except InvalidOperation as exc:
         raise ValueError("invalid decimal") from exc
-    if not result.is_finite() or abs(result) > Decimal("1e12"):
+    if not result.is_finite() or abs(result) > Decimal("1e12") or result.as_tuple().exponent < -12:
         raise ValueError("nonfinite or unsupported magnitude")
     return result
 

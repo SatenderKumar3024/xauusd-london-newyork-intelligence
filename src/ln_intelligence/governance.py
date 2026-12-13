@@ -86,16 +86,38 @@ class Vote:
             raise ValueError("invalid plan vote")
 
 
+@dataclass(frozen=True)
+class RiskReview:
+    candidate: str
+    version: str
+    evidence_version: str
+    approved: bool
+    veto: bool
+    reason: str
+
+    def __post_init__(self):
+        if not all((self.candidate,self.version,self.evidence_version,self.reason.strip())):
+            raise ValueError("missing risk-review identity or reason")
+        if type(self.approved) is not bool or type(self.veto) is not bool:
+            raise ValueError("risk flags must be boolean")
+        if self.approved and self.veto:
+            raise ValueError("approval and veto conflict")
+
+
 def classify(*, candidate: str, version: str, evidence_version: str, direction: str,
              grade: str, gates: dict[str, Gate], votes: tuple[Vote, Vote],
-             crm_approved: bool, crm_veto: bool, trigger: bool, time_eligible: bool,
+             risk: RiskReview, trigger: bool, time_eligible: bool,
              defensible: bool, resolvable: bool, expired: bool):
     """Evaluate supplied fixture assertions; never establish actual market facts."""
     if direction not in {"LONG","SHORT"} or set(gates) != set(GATES):
         raise ValueError("direction and full G01-G16 inventory required")
     if len(votes) != 2 or {v.role for v in votes} != {"CEMM","CQMDM"}:
         raise ValueError("independent manager records required")
-    matching = all((v.candidate,v.version,v.evidence_version) ==
+    if any(type(v) is not bool for v in (trigger,time_eligible,defensible,resolvable,expired)):
+        raise ValueError("decision flags must be boolean")
+    if any(gates[k].optional for k in GATES[-3:]):
+        raise ValueError("manager and CRM gates are mandatory")
+    matching = (risk.candidate,risk.version,risk.evidence_version) == (candidate,version,evidence_version) and all((v.candidate,v.version,v.evidence_version) ==
                    (candidate,version,evidence_version) for v in votes)
     def passed(g, kind):
         value = getattr(g,kind)
@@ -103,9 +125,9 @@ def classify(*, candidate: str, version: str, evidence_version: str, direction: 
     earlier_pass = all(passed(gates[k],"current") for k in GATES[:-1])
     if gates["G16"].current == "PASS" and not earlier_pass:
         raise ValueError("G16 cannot pass before mandatory checks")
-    if crm_veto or expired or not defensible or any(v.current=="NO TRADE" or v.plan=="NO TRADE" for v in votes):
+    if risk.veto or expired or not defensible or any(g.plan=="FAIL" or g.current=="FAIL" for g in gates.values()) or any(v.current=="NO TRADE" or v.plan=="NO TRADE" for v in votes):
         return "NO TRADE"
-    approved = (grade in {"A","B"} and matching and crm_approved and trigger and time_eligible
+    approved = (grade in {"A","B"} and matching and risk.approved and trigger and time_eligible
                 and all(passed(g,"plan") and passed(g,"current") for g in gates.values())
                 and all(v.current==direction and v.plan==direction for v in votes))
     if approved:

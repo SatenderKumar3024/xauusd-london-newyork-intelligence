@@ -8,7 +8,8 @@ from decimal import Decimal
 from ln_intelligence.controller import Channel, Controller, Phase
 from ln_intelligence.demo import demo
 from ln_intelligence.evidence import Evidence, Register, Status, coverage, decimal_string
-from ln_intelligence.governance import GATES, Gate, Vote, alignment, classify, geometry
+from ln_intelligence.governance import GATES, Gate, RiskReview, Vote, alignment, classify, geometry
+from ln_intelligence.report import render_html
 from ln_intelligence.sessions import earlier_session, overlap
 from ln_intelligence.snapshot import canonical, freeze, production_render, strict_load, verify
 
@@ -178,7 +179,7 @@ def candidate(**overrides):
     args=dict(candidate="C1",version="v1",evidence_version="Q2",
               direction="LONG",grade="A",gates={g:Gate("PASS","PASS","synthetic fixture") for g in GATES},
               votes=tuple(Vote(r,"C1","v1","Q2","LONG","LONG") for r in ("CEMM","CQMDM")),
-              crm_approved=True,crm_veto=False,trigger=True,time_eligible=True,
+              risk=RiskReview("C1","v1","Q2",True,False,"fixture"),trigger=True,time_eligible=True,
               defensible=True,resolvable=True,expired=False)
     args.update(overrides)
     return classify(**args)
@@ -189,7 +190,7 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(candidate(),"LONG")
 
     def test_veto(self):
-        self.assertEqual(candidate(crm_veto=True),"NO TRADE")
+        self.assertEqual(candidate(risk=RiskReview("C1","v1","Q2",False,True,"fixture veto")),"NO TRADE")
 
     def test_expiry(self):
         self.assertEqual(candidate(expired=True),"NO TRADE")
@@ -208,6 +209,16 @@ class GovernanceTests(unittest.TestCase):
             candidate(gates=gates)
         gates["G16"]=Gate("PASS","PENDING","await trigger")
         self.assertEqual(candidate(gates=gates),"WAIT FOR CONFIRMATION")
+
+    def test_stale_crm(self):
+        self.assertEqual(candidate(risk=RiskReview("C1","v1","Q1",True,False,"stale")),
+                         "WAIT FOR CONFIRMATION")
+
+    def test_failed_gate(self):
+        gates={g:Gate("PASS","PASS","fixture") for g in GATES}
+        gates["G04"]=Gate("FAIL","FAIL","invalidated")
+        gates["G16"]=Gate("FAIL","FAIL","risk failure")
+        self.assertEqual(candidate(gates=gates),"NO TRADE")
 
     def test_mandatory_na(self):
         with self.assertRaises(ValueError):
@@ -231,6 +242,17 @@ class SnapshotTests(unittest.TestCase):
             freeze({"schema_version":"LN-H/1.1"})
         with self.assertRaises(PermissionError):
             production_render(result)
+
+    def test_report(self):
+        result=demo()
+        html=render_html(result)
+        self.assertIn(result["sha256"],html)
+        self.assertIn("SYNTHETIC ONLY",html)
+        self.assertIn("PENDING_RENDER",html)
+        self.assertNotIn("<script",html)
+        result["packet"]["run_id"]="tampered"
+        with self.assertRaises(ValueError):
+            render_html(result)
 
     def test_demo_has_no_market_claim(self):
         packet=demo()["packet"]

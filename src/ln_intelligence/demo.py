@@ -10,6 +10,7 @@ from .sessions import earlier_session
 from .evidence import Evidence, Register, Status, coverage
 from .governance import alignment, geometry
 from .snapshot import freeze, verify
+from .report import render_html
 
 
 def demo():
@@ -44,8 +45,13 @@ def demo():
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
+    parser.add_argument("--html",type=Path)
     args=parser.parse_args(argv)
-    result=json.dumps(demo(),indent=2,ensure_ascii=False)+"\n"
+    envelope=demo()
+    result=json.dumps(envelope,indent=2,ensure_ascii=False)+"\n"
+    if args.html:
+        args.html.parent.mkdir(parents=True,exist_ok=True)
+        args.html.write_text(render_html(envelope),encoding="utf-8")
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(result,encoding="utf-8")
