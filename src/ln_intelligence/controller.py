@@ -70,6 +70,7 @@ class Controller:
 
     def begin_q2(self):
         self._transition(Phase.REVIEW, Phase.Q2)
+        self.reviewed_version = None
 
     def final_review(self):
         if self.phase is not Phase.Q2:
