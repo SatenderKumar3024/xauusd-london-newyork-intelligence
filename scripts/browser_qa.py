@@ -32,7 +32,7 @@ with sync_playwright() as p:
     paused = page.locator("#counter").inner_text()
     page.wait_for_timeout(1000)
     assert page.locator("#counter").inner_text() == paused
-    page.locator("#progress").fill("9")
+    page.locator("#progress").press("End")
     assert page.locator("#phase").inner_text() == "FROZEN"
     assert page.locator("#next").is_disabled()
     page.locator("#session").select_option("1")

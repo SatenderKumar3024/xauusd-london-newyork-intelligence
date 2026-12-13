@@ -38,3 +38,7 @@ The example freezes a deterministic local event sequence and calculates a winter
 ## Verification
 
 The [unit tests](../tests/) cover authorization, state changes, summer/winter and staggered DST, evidence chronology, conflicts and freshness, weighted math, long/short geometry, gates, same-version manager and risk records, snapshot integrity and report generation. Documentation tests parse SVG XML and verify relative link targets. [CI runs and artifacts](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/actions/workflows/ci.yml) provide actual execution evidence. Preview tests do not validate production requirements.
+
+## Runtime visualization and browser QA
+
+The [offline runtime replay](demo/runtime-replay.html) is a local interactive projection of the deterministic fixture (not a new engine run). Its data, event sequence, dates and geometry are checked against Python tests. Browser QA opens the HTML at desktop and mobile sizes, exercises playback, pause, seeking and date selection, tests the earlier conceptual demo, renders the generated report and every SVG, and records screenshots in the visual-qa artifact. It blocks external HTTP requests. These checks do not establish public GitHub visibility or production acceptance.

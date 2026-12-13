@@ -43,9 +43,15 @@ def freeze(payload: dict):
 
 
 def verify(envelope):
-    if envelope.get("serialization") != "OFFLINE-PREVIEW-CANON/1":
+    if not isinstance(envelope, dict) or envelope.get("serialization") != "OFFLINE-PREVIEW-CANON/1":
         return False
-    return freeze(envelope["packet"])["sha256"] == envelope.get("sha256")
+    try:
+        packet = envelope["packet"]
+        if not isinstance(packet, dict):
+            return False
+        return freeze(packet)["sha256"] == envelope.get("sha256")
+    except (KeyError, ValueError, TypeError, RecursionError):
+        return False
 
 
 def production_render(envelope):

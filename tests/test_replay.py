@@ -32,3 +32,38 @@ class ReplayTests(unittest.TestCase):
         self.assertNotRegex(html, r"(?i)(?:fetch\s*\(|XMLHttpRequest|WebSocket\s*\(|<script[^>]*src=|<iframe)")
         self.assertIn("SYNTHETIC ONLY", html)
         self.assertIn("production contract remains blocked", html)
+
+class AccuracyRegressionTests(unittest.TestCase):
+    def test_malformed_snapshot_rejected(self):
+        from ln_intelligence.snapshot import verify
+        for value in (None, [], {}, {"serialization": "OFFLINE-PREVIEW-CANON/1"},
+                      {"serialization": "OFFLINE-PREVIEW-CANON/1", "packet": []}):
+            self.assertFalse(verify(value))
+
+    def test_explicit_conflict_quarantines_comparable_record(self):
+        from dataclasses import replace
+        from datetime import UTC, datetime
+        from ln_intelligence.controller import Channel, Controller
+        from ln_intelligence.evidence import Evidence, Register, Status
+        now = datetime(2026, 1, 15, tzinfo=UTC)
+        row = Evidence("one", "W01", Channel.MANUAL, "synthetic", "XAUUSD", "USD/oz",
+                       now, now, now, "100", Status.DIRECT, "fixture", "MID")
+        register = Register(Controller("test"))
+        register.add(row)
+        self.assertEqual(len(register.qualified(now)), 1)
+        register.add(replace(row, id="conflict", status=Status.CONFLICT, limitation="explicit conflict"))
+        self.assertEqual(register.qualified(now), ())
+
+    def test_dependency_retrieval_cannot_be_from_future(self):
+        from dataclasses import replace
+        from datetime import UTC, datetime, timedelta
+        from ln_intelligence.controller import Channel, Controller
+        from ln_intelligence.evidence import Evidence, Register, Status
+        now = datetime(2026, 1, 15, tzinfo=UTC)
+        row = Evidence("one", "W01", Channel.MANUAL, "synthetic", "XAUUSD", "USD/oz",
+                       now, now, now + timedelta(seconds=10), "100", Status.DIRECT, "fixture", "MID")
+        register = Register(Controller("test"))
+        register.add(row)
+        with self.assertRaises(ValueError):
+            register.add(replace(row, id="derived", retrieved=now, status=Status.DERIVED,
+                                 dependencies=("one",), method="fixture"))
