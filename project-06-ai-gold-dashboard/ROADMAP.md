@@ -12,3 +12,6 @@
 | P06-6 QA | Proposed | Browser tests, security, deployment review and documentation |
 
 No order execution, production deployment, live market-data verification or release acceptance is implied.
+
+
+Portfolio navigation and five-step visual onboarding are implemented in source. Browser rendering and hosted delivery remain unverified; no production acceptance is claimed.

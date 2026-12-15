@@ -1,11 +1,12 @@
 # Project 06 | Project files
 
-[Dashboard preview](assets/dashboard-preview.svg) · [README](README.md) · [Application](index.html)
+[Dashboard preview](assets/dashboard-preview.svg) · [Five-step workflow](assets/research-workflow.svg) · [README](README.md) · [Application](index.html)
 
 | Layer | File | Responsibility |
 |---|---|---|
 | Portfolio | README.md | Overview, navigation and visual workflow |
 | Portfolio | assets/dashboard-preview.svg | Deterministic static sample-data visualization; not a browser screenshot |
+| Portfolio | assets/research-workflow.svg | Static, accessible overview of the five-step research process |
 | UI | index.html, style.css | Dashboard markup and responsive layout |
 | UI controller | app.js | Chart, input state, CSV and AI review brief |
 | Analysis | core.js | Data checks, indicators, scenario risk math |

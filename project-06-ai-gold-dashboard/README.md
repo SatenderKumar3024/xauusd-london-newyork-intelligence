@@ -1,56 +1,53 @@
-# Project 06 — How to Trade Easily with AI
-## Gold AI Desk | XAU/USD research dashboard
+# Project 06 — Gold AI Desk
 
-**Status:** Offline educational MVP. The actual application is a browser-based dashboard, not a live trading terminal. Sample data and default trade scenarios are fictional. No broker connection, autonomous signals, AI API, financial advice or execution.
+**How to Trade Easily with AI · XAU/USD research and risk education**
 
-![Gold AI Desk — deterministic fictional dashboard preview](assets/dashboard-preview.svg)
+A guided, browser-based workspace that turns sample or user-supplied gold candles into a chart, a hypothetical risk scenario, an evidence checklist and a structured prompt for independent AI review.
 
-### Start here
-- [Interactive dashboard source](index.html): open the local HTML page with its adjacent JS and CSS files, or serve this directory using any static web server. GitHub displays source files, not a hosted application; Pages is not configured.
-- [Architecture and connector integration plan](ARCHITECTURE.md)
-- [Data, evidence and risk rules](DATA_AND_RISK.md)
-- [Core calculations](core.js) and [executable tests](test-core.js)
-- [Development roadmap](ROADMAP.md)
+> **Offline educational prototype.** All bundled prices are fictional. No live data feed, automated AI signal, broker execution or guaranteed returns. The application does not tell a visitor when to buy or sell.
 
-### Visual workflow
-```mermaid
-flowchart TD
-  D[Sample or user CSV] --> V{Valid UTC OHLC?}
-  V -->|Invalid| X[Reject input]
-  V -->|Valid| C[Chart and SMA RSI ATR]
-  C --> R[Hypothetical risk calculator]
-  R --> E[Manual evidence checklist]
-  E --> B[Generate AI review brief]
-  B --> H[Human review and no-trade option]
-  H -.->|Recheck assumptions| E
-  classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
-  classDef proc fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-  classDef control fill:#fef3c7,stroke:#d97706,color:#451a03
-  classDef out fill:#dcfce7,stroke:#16a34a,color:#14532d
-  classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-  class D input
-  class C,R proc
-  class V,E control
-  class B,H out
-  class X error
-```
-### Project documentation
-- [Project index and file responsibilities](PROJECT_INDEX.md)
-- [Development record](DEVELOPMENT_LOG.md)
-- [Security and responsible use](SECURITY.md)
+[Dashboard preview](#dashboard-preview) · [How it works](#how-it-works) · [Open dashboard source](index.html) · [Project files](PROJECT_INDEX.md) · [Architecture](ARCHITECTURE.md)
 
-### Dashboard modules
-| Section | Working capability |
+## Dashboard preview
+
+[![Gold AI Desk: chart, indicators and hypothetical risk calculator using fictional data](assets/dashboard-preview.svg)](assets/dashboard-preview.svg)
+
+*Click for full-size view. This is a calculated static portfolio preview, not a browser screenshot or current market report.*
+
+## How it works
+
+[![Five-step workflow: load data, read context, model risk, check evidence, AI review and human decision](assets/research-workflow.svg)](assets/research-workflow.svg)
+
+| Step | What the visitor does | What the dashboard provides |
+|---|---|---|
+| 01 · Data | Start with the fictional example or import a local CSV | UTC and OHLC validation; dataset warning |
+| 02 · Context | Inspect completed-bar observations | Candlestick chart, SMA20, Wilder RSI14 and ATR14; recent range |
+| 03 · Scenario | Change hypothetical entry, stop, target and costs | Cost-adjusted reward/risk, modeled quantity and loss |
+| 04 · Evidence | Independently check quote, calendar, broker terms and assumptions | Manual checklist; not authenticated evidence or permission to trade |
+| 05 · AI review | Copy a structured brief into an AI assistant | Questions about uncertainty, contrary evidence, invalidation and no-trade cases |
+
+## Open the application
+
+- **[View the dashboard source](index.html)** — HTML, CSS and JavaScript, with no third-party runtime libraries.
+- To run the interactive application, serve this folder using a local static HTTP server or open the HTML with its adjacent CSS and JS files. The GitHub file viewer is a source viewer, not a running web app. No hosted URL has been verified.
+- [Data format and risk assumptions](DATA_AND_RISK.md) explain CSV input and limitations. The example needs no account or API key.
+
+## What is working today?
+
+| Implemented in the offline app | Planned or unverified |
 |---|---|
-| Market data | Deterministic fictional OHLC, strict CSV import |
-| Chart | Candlesticks, SMA20, hypothetical entry/stop/target |
-| Technical context | Wilder RSI14 and ATR14, recent range |
-| Risk | Direction-aware stop/target, modeled cost, rounded troy-ounce size |
-| Evidence | Manual broker quote, economic event, contract and independent review checks |
-| AI | Copyable research prompt, not an automated model integration |
+| Local dataset validation and deterministic demo | TradingView timestamped quote and feed entitlement |
+| Chart, SMA20, RSI14, ATR14 | Multi-timeframe/session intelligence |
+| Hypothetical cost-adjusted risk calculator | Official news and calendar adapters |
+| Evidence checklist and copyable AI brief | Automated independent AI reviews |
+| Calculation tests and visual documentation | Hosted website, browser UI acceptance, live integration |
 
-### Tests
-Run `node test-core.js`. No npm dependencies. The deterministic core was executed during initial publication: 17 assertions passed. Browser UI rendering and GitHub-hosted deployment have not been verified. No financial backtest was run.
+## Engineering documentation
 
-### Scope
-Public portfolio edition of Project 06. Published on a dedicated branch of the public XAU/USD intelligence repository because the connector does not offer standalone repository creation. The host repository's main branch is unchanged. No connector identifiers, credentials, account data or private backtesting files are included. Source audit date: 15 December 2026 (IST); the supplied audit is design input, not a fresh entitlement verification.
+[Architecture and integrations](ARCHITECTURE.md) · [File index](PROJECT_INDEX.md) · [Data and risk](DATA_AND_RISK.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Development log](DEVELOPMENT_LOG.md)
+
+Run the existing dependency-free core test suite with `node test-core.js` from this folder. The initial core run recorded 17 passing assertions; this does not establish browser acceptance, live entitlement or trading performance.
+
+## Relationship to the other portfolio project
+
+Gold AI Desk (Project 06) is an independent educational UI within this public repository. The [London–New York market intelligence system](../README.md) is a different research architecture with separate production specifications, tests and acceptance gates. Neither project's release status implies the other's readiness. No private backtesting source or credentials are included.

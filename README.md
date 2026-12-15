@@ -6,6 +6,16 @@
 
 [Architecture](docs/architecture.md) · [Runtime diagrams](#four-detailed-runtime-views) · [Evidence system](docs/evidence.md) · [Mathematical governance](docs/governance.md) · [Report architecture](docs/reporting.md) · [Requirements and compatibility](docs/traceability.md) · [Roadmap](ROADMAP.md)
 
+## Featured portfolio project — Project 06
+
+[![Gold AI Desk: offline gold research dashboard](project-06-ai-gold-dashboard/assets/dashboard-preview.svg)](project-06-ai-gold-dashboard/README.md)
+
+**[Project 06 — Gold AI Desk | How to Trade Easily with AI](project-06-ai-gold-dashboard/README.md)**
+
+A separate educational dashboard for exploring XAU/USD candles, hypothetical risk calculations, manual evidence checks and AI review prompts. Uses fictional examples or local CSV data; no live feed or broker execution. [Five-step visual workflow](project-06-ai-gold-dashboard/assets/research-workflow.svg) · [Project files](project-06-ai-gold-dashboard/PROJECT_INDEX.md).
+
+The London–New York system described below remains a separate research architecture and offline Python preview. Project 06 is not a replacement for its production contract.
+
 ## Run the offline research preview
 
 ![Offline preview CI](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/actions/workflows/ci.yml/badge.svg)

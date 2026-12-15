@@ -1,0 +1,27 @@
+name: Gold AI Desk checks
+on:
+  push:
+    paths:
+      - 'project-06-ai-gold-dashboard/**'
+      - '.github/workflows/project-06.yml'
+  pull_request:
+    paths:
+      - 'project-06-ai-gold-dashboard/**'
+      - '.github/workflows/project-06.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project-06-ai-gold-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check core.js
+      - run: node --check app.js
+      - run: node test-core.js
+      - run: python -c "import xml.etree.ElementTree as E; E.parse('assets/dashboard-preview.svg'); E.parse('assets/research-workflow.svg')"

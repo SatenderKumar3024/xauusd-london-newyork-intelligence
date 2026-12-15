@@ -69,3 +69,10 @@ sequenceDiagram
 
 ## Operational boundaries
 No live trading, auto-entry or confirmed order-book data. Future integration should be a credential-free client talking to an authorized server adapter, with provider licensing, timestamps, explicit read-only permissions, secret management and request audit. No broker order endpoint is in scope. Mermaid source authored but not independently rendered.
+
+
+## Visitor workflow
+
+[![Five-step visitor workflow](assets/research-workflow.svg)](assets/research-workflow.svg)
+
+The five sections are navigable within the app. Input changes invalidate all manual attestations; imported future-dated observations are rejected. No live connector, quote verification or order routing is added by this UI revision.

@@ -23,3 +23,8 @@ Direction checks reject inverted stop and target. Slippage, gaps, liquidity, fin
 
 ## Research checklist
 Validate symbol/provider, source timestamp and entitlement; independently check calendar and macro drivers; review higher/lower timeframe evidence; compute explicit costs and invalidation; ask AI for contradictory evidence and no-trade cases. The manual checkboxes are attestations, not verification. Never use sample prices for real orders. AI cannot guarantee performance.
+
+
+## UI evidence controls
+
+The import UI rejects datasets whose last timestamp is in the future. The original filename is omitted from the generated AI brief. Changes to scenario inputs clear the manual evidence declarations. A nonzero modeled quantity and complete declarations still do not amount to trade approval.
