@@ -12,3 +12,9 @@
 - Preserves all architecture visuals and explicitly blocks incompatible production rendering.
 
 No live financial retrieval, market verdict, broker action, stable release or actual P2 PDF.
+
+### Visual and accuracy review
+
+- Added fixture-backed runtime replay with event controls, seasonal reference timing and risk/reward charts.
+- Added real browser checks and screenshot artifacts for HTML and SVG assets.
+- Quarantine explicit comparable conflict records, normalize timestamp comparisons to UTC, reject derivations with later-retrieved inputs, and fail closed on malformed preview envelopes.

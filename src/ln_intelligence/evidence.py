@@ -1,7 +1,7 @@
 """Typed local evidence and field coverage, without retrieval or inferred data."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from enum import Enum
 from .controller import Channel, Controller
@@ -33,7 +33,7 @@ def decimal_string(value: str) -> Decimal:
 def aware(value: datetime):
     if not isinstance(value, datetime) or value.utcoffset() is None:
         raise ValueError("aware timestamp required")
-    return value
+    return value.astimezone(UTC)
 
 
 @dataclass(frozen=True)
@@ -91,7 +91,8 @@ class Register:
             raise ValueError("duplicate evidence ID")
         if any(key not in self._rows for key in row.dependencies):
             raise ValueError("unknown derivation input")
-        if any(self._rows[key].available > row.available for key in row.dependencies):
+        if any(aware(self._rows[key].available) > aware(row.available)
+               or aware(self._rows[key].retrieved) > aware(row.retrieved) for key in row.dependencies):
             raise ValueError("future derivation input")
         self.controller.record_channel(row.channel)
         self._rows[row.id] = row
@@ -102,21 +103,24 @@ class Register:
         Only comparable same-observation conflicts are mechanically detected.
         Other material conflicts require a separate human review.
         """
-        aware(cutoff)
+        cutoff = aware(cutoff)
         if max_age_seconds is not None and max_age_seconds < 0:
             raise ValueError("negative maximum age")
-        eligible = [r for r in self.rows if r.available <= cutoff and r.retrieved <= cutoff
-                    and r.status in (Status.DIRECT, Status.DERIVED)
+        in_scope = [r for r in self.rows if aware(r.available) <= cutoff and aware(r.retrieved) <= cutoff
                     and (max_age_seconds is None or
-                         0 <= (cutoff-r.observed).total_seconds() <= max_age_seconds)]
+                         0 <= (cutoff-aware(r.observed)).total_seconds() <= max_age_seconds)]
+        def key_for(r):
+            return (r.field, r.instrument, r.unit, r.quote_kind, aware(r.observed))
+        blocked = {key_for(r) for r in in_scope if r.status is Status.CONFLICT}
+        eligible = [r for r in in_scope if r.status in (Status.DIRECT, Status.DERIVED)]
         groups = {}
         for r in eligible:
-            key = (r.field, r.instrument, r.unit, r.quote_kind, r.observed)
+            key = key_for(r)
             groups.setdefault(key, set()).add(decimal_string(r.value))
         accepted = {}
         for r in eligible:
-            key = (r.field, r.instrument, r.unit, r.quote_kind, r.observed)
-            if len(groups[key]) == 1 and all(dep in accepted for dep in r.dependencies):
+            key = key_for(r)
+            if key not in blocked and len(groups[key]) == 1 and all(dep in accepted for dep in r.dependencies):
                 accepted[r.id] = r
         return tuple(accepted.values())
 

@@ -42,6 +42,14 @@ Open the generated HTML locally. JSON contains the deterministic event history, 
 | Reproducible synthetic run and report | [demo.py](src/ln_intelligence/demo.py), [report.py](src/ln_intelligence/report.py) |
 | Core and visual regression tests | [tests/](tests/) |
 
+## Interactive runtime dashboard
+
+[![Actual synthetic preview output: one qualified family of two, zero external requests, zero assessed specialists, local frozen snapshot and blocked production gate](docs/assets/preview-dashboard.svg)](docs/demo/runtime-replay.html)
+
+[Download/open the runtime replay source](docs/demo/runtime-replay.html) · [Browser QA and visual artifacts](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/actions/workflows/ci.yml)
+
+The dashboard replays the actual local Python fixture's nine recorded events plus initialization. Use Play, Pause, Previous, Next, Reset or the timeline slider. Select winter, staggered-DST or summer reference dates to see calculated UTC, IST and New York overlap. Gross risk/reward bars use the exact invented geometry fixture values, not market prices. All embedded numerical values are regression-tested against the Python engine. Download the HTML and open locally; GitHub does not execute repository HTML inline.
+
 ## Visual evidence-flow demonstration
 
 [![Illustrative evidence packet moving through the proposed workflow](docs/assets/evidence-motion.svg)](docs/demo/evidence-flow.html)
