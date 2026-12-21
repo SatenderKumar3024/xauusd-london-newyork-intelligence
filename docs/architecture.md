@@ -61,3 +61,13 @@ These are design review lenses, not actual agents.
 - Renderer finds a layout error: correct layout; analytical inconsistency requires authorized revalidation and a new snapshot.
 
 No production deployment exists. The [offline CLI preview](offline-preview.md) exposes local deterministic primitives; integration and production report generation remain blocked by the [version reconciliation gate](traceability.md).
+
+## Terminal data flow
+
+[Browser walkthrough](demo/terminal.html) · [Live CLI](../src/ln_intelligence/terminal.py) · [Fixture checks](../tests/test_terminal.py)
+
+The offline demo calls an optional observer after each successful controller action. It receives only the event name, phase, evidence version and reviewed version. The CLI prints each transition as it occurs. Playback delay and UTC display time are separate from the fixed fixture timestamps. The observer never writes into the packet.
+
+The browser replays a checked-in capture of that sequence. Only the city clocks use the visitor’s clock. The map describes intended responsibilities. The gate examples independently exercise the Python classifier on supplied synthetic assertions. No browser action grants permissions, requests data or calls a broker.
+
+The production sequence remains conditional. A changed input at Q2 requires revalidation of affected analysis before risk review. The controller demonstrates the version barrier, but does not perform market retrieval, analyst assessments or production rendering.

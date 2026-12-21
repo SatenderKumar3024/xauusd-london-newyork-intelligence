@@ -20,3 +20,7 @@ The local Python preview is deliberately separate from the earlier and later pro
 ## Remaining production acceptance
 
 Obtain matching approved specifications; implement and independently validate field-level source registries, actual read-only adapters and permissions; derive gates and review records from qualified evidence; implement the exact typed handoff; render and inspect actual P2 seven-page fixtures with Q40 external delivery linkage; review security and reproducibility. Public repository visibility requires GitHub's own authorization and verification. Do not relabel a preview as a stable release.
+
+## Guided terminal
+
+The [interactive walkthrough](docs/demo/terminal.html) and [CLI observer](src/ln_intelligence/terminal.py) expose the M2–M5 offline examples. The CLI reports real local transitions. The browser replays a fixture and shows example gate outcomes. M1 compatibility, external retrieval and production release remain blocked.
