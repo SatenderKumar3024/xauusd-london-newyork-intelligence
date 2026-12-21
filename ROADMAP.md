@@ -24,3 +24,5 @@ Obtain matching approved specifications; implement and independently validate fi
 ## Guided terminal
 
 The [interactive walkthrough](docs/demo/terminal.html) and [CLI observer](src/ln_intelligence/terminal.py) expose the M2–M5 offline examples. The CLI reports real local transitions. The browser replays a fixture and shows example gate outcomes. M1 compatibility, external retrieval and production release remain blocked.
+
+The automatic five-step introduction and close-price comparison are educational illustrations. The separate technical trace still reports the original controller events.

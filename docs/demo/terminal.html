@@ -19,10 +19,77 @@ table{border-collapse:collapse;width:100%;text-align:left;margin-top:12px}th,td{
 [hidden]{display:none!important}
 @media(max-width:380px){.track{display:grid;grid-template-columns:1fr 1fr}.stats{overflow-wrap:anywhere}}
 @media(max-width:800px){.grid,.cards{grid-template-columns:1fr}aside{order:2}#steps{grid-template-columns:1fr 1fr}main{padding:16px 3%}.panel,aside{padding:14px}.track div{font-size:12px}.track i{display:none}.stats b{font-size:14px}.stats{gap:2px}.stats div{padding:3px 5px}nav button,button,select{font-size:13px;padding:9px}th,td{font-size:12px;padding:7px 3px}#steps button{padding:4px;gap:5px}#log{font-size:11px}}
+.tourhead{margin:20px 0 12px}
+.milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.milestones button{text-align:left;background:transparent;border:none;border-top:3px solid var(--edge);border-radius:0;color:var(--soft);padding:10px 5px;font-size:15px}
+.milestones button[aria-current=step]{border-color:var(--gold);color:var(--gold)}
+.milestones button.complete{border-color:var(--mint)}
+.milestones button:hover{background:#142b3b}
+.lesson{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:5%;padding:26px}
+.story h2{font-size:clamp(27px,3vw,40px);line-height:1.12;margin:16px 0}
+.story p{font-size:18px;min-height:84px;color:#c1d4e2}
+.insight{color:var(--gold);border-left:3px solid var(--gold);padding:9px 14px;background:#282821;font-size:16px;font-weight:600}
+figure{margin:0;background:#081620;padding:15px;border-radius:9px}
+figcaption{font-weight:bold}
+#chart{display:block;width:100%;font-family:var(--mono)}
+#legend{color:#bcd2df;font-size:13px}
+.controlbar{margin:16px 0 22px}
+.controlbar .tools{margin:0}
+#experiment{padding:9px 18px}
+#experiment[open]{padding-bottom:18px}
+#experiment summary{font-weight:600}
+#result{padding-top:8px;font-weight:600}
+@media(max-width:760px){
+.lesson{grid-template-columns:1fr;padding:14px;gap:13px}.story p{min-height:0;font-size:16px}.story h2{margin:7px 0;font-size:25px}
+.milestones{gap:3px;margin-bottom:7px}.milestones button{font-size:12px;padding:7px 0;text-align:center}
+.milestones span{display:block}figure{padding:9px}#legend{font-size:11px;gap:3px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}nav button{text-align:left;padding:7px}
+header .clocks small{display:none}header{gap:3px}nav{margin-top:10px}
+.tourhead{margin:8px 0;gap:4px}.tourhead span,.tourhead small{font-size:11px}
+.controlbar{margin:9px 0}.controlbar .tools{gap:5px}
+}
 </style></head><body><main>
 <header><div><span class="tag">XAU/USD &nbsp; / &nbsp; RESEARCH TERMINAL</span><h1>London–New York</h1></div>
-<div><small>LOCAL CLOCKS · NOW</small><br><time id="clock"></time></div></header>
-<nav aria-label="Views"><button data-view="run">01 &nbsp; Controller replay</button><button data-view="guide">02 &nbsp; System map</button><button data-view="lab">03 &nbsp; Gate lab</button></nav>
+<div class="clocks"><small>LOCAL CLOCKS · NOW</small><br><time id="clock"></time></div></header>
+<nav aria-label="Views"><button data-view="tour">Start here</button><button data-view="lab">Test the rules</button><button data-view="guide">How it works</button><button data-view="run">Technical replay</button></nav>
+<section id="tour">
+<div class="tourhead row"><span class="tag">Guided example · fictional prices</span><small id="tourStatus"></small></div>
+<div class="milestones" id="milestones" aria-label="Jump to a lesson" role="group"></div>
+<div class="lesson panel">
+<div class="story">
+<div id="stepNumber" class="tag"></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="question"></h2><p id="answer"></p></div>
+<div class="insight" id="insight"></div>
+</div>
+<figure>
+<figcaption class="row"><span>Gold · 15 minutes</span><small>USD / oz</small></figcaption>
+<svg id="chart" viewBox="0 0 420 254" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">Fictional gold candle</title><desc id="chartDesc"></desc>
+<path d="M16 38H404 M16 78H404 M16 118H404 M16 158H404 M16 198H404 M16 238H404" stroke="#203847"/>
+<rect x="62" y="18" width="90" height="220" rx="6" fill="#132c36"/>
+<line id="wick" x1="107" x2="107" stroke="#66e0be" stroke-width="3"/>
+<rect id="body" x="84" width="46" rx="1" fill="#36c59d"/>
+<circle id="focusPoint" cx="107" cy="38" r="6" fill="#081620" stroke="#ffcf72" stroke-width="3"/>
+<path id="level" d="M12 118H405" stroke="#ffcf72" stroke-dasharray="6 5" stroke-width="2"/>
+<path id="leaderHigh" stroke="#66e0be" fill="none"/><path id="leaderClose" stroke="#f0f6fa" fill="none"/>
+<path d="M84 198H54" stroke="#77acb7"/>
+<g font-size="15" font-weight="600" fill="#c2d5e3">
+<text x="12" y="203">Open</text><text x="12" y="222">2,398</text>
+<text id="highText" x="227" y="38" fill="#66e0be"></text>
+<text x="227" y="109" fill="#ffcf72">Rule   &gt; 2,400.00</text>
+<text id="closeText" x="227" y="160" fill="#f0f6fa"></text>
+<text x="227" y="224">Low   2,397.00</text>
+</g>
+</svg>
+<div class="row" id="legend"><span>Thin line = range</span><span>Body = open to close</span></div>
+</figure>
+</div>
+<div class="row controlbar"><div class="tools"><button id="tourPlay" class="action">Pause</button><button id="prevStep">Back</button><button id="nextStep">Next</button><button id="startAgain">Restart</button></div><button id="tryNow">Try a different close ↓</button></div>
+<details class="panel" id="experiment"><summary>What if the closing price changes?</summary>
+<p>Keep the same high and low. Change only the close to test the strict “above” rule. This checks one condition only.</p>
+<div class="tools" id="prices"></div>
+<p id="result" aria-live="polite"></p><button id="seeGates">Explore all 16 checks →</button></details>
+</section>
 <section id="run">
 <div class="grid"><aside><div class="row"><span class="tag">Event sequence</span><small>09 STEPS</small></div><div id="steps"></div></aside>
 <div class="panel"><div class="row"><span class="tag" id="position"></span><small id="mode"></small></div>
@@ -749,7 +816,7 @@ const guide=[
  ['T2','Qualify','Check source, timing, duplicate observations and conflicts. Freeze the first evidence version for review.'],
  ['T3–T4','Set context','Calculate the dated session window. Review news, price structure, liquidity and order flow where supported.'],
  ['T5–T7','Challenge the thesis','Compare nine specialist views, opposing cases and ten domains. The offline run has no actual votes.'],
- ['T8','Test the plan','Check both zone edges, preferred entry, stop, two targets and expiry. Open Gate lab for a numeric example.'],
+ ['T8','Test the plan','Check both zone edges, preferred entry, stop, two targets and expiry. Open Test the rules for a numeric example.'],
  ['T9','Review again','Strategy and math managers review. Refresh evidence, repeat affected work and obtain independent risk review.'],
  ['T10','Freeze and audit','Pass one dated version to reporting. The preview freezes JSON. The production handoff still requires matching specifications.']
 ];
@@ -776,11 +843,134 @@ choose(0);
   [100+i,row.risk,...row.gross_rr.map(r=>Number(r).toFixed(2)+'R')].forEach(x=>tr.append(node('td',x)));
   $('geometry').append(tr);
 });
+// Story prices are illustrative integer cents, separate from the demo packet.
+const lessons = [
+  ['Setup','Did gold break above 2,400?',
+   'Imagine you’re reviewing the London–New York overlap. Gold reached 2,402 during a 15-minute candle. Is that enough to qualify?',
+   'Follow one sample candle through the research process.'],
+  ['Evidence','Check the source first',
+   'The system checks the price feed, timestamp and session. A partial candle can still change before its 15 minutes are up.',
+   'Use a completed candle from the same feed as the plan.'],
+  ['Review','Can nine analysts decide?',
+   'The nine roles examine the same setup from different angles. Even if every role favors a rise, the trigger still has to pass.',
+   'Analyst agreement cannot replace price confirmation.'],
+  ['Trigger','The high crossed. The close did not.',
+   'This example requires a close above 2,400.00. The wick reached 2,402.00, but the candle closed at 2,399.50.',
+   'The close missed the level by $0.50 per ounce.'],
+  ['Result','Wait for confirmation',
+   'In this example the setup is still valid, but the trigger is pending. After a second evidence check, the risk reviewer cannot approve entry.',
+   'Change the close below to see why a single check cannot authorize entry.']
+];
+const prices=[239950,240000,240050];
+const formatPrice=cents=>(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function illustrate(close){
+  const high=240200;
+  const y=cents=>118+(240000-cents)*0.4;
+  const h=y(high),end=y(close);
+  $('focusPoint').setAttribute('cx',130);
+  $('focusPoint').setAttribute('cy',end);
+  $('wick').setAttribute('y1',h);
+  $('wick').setAttribute('y2',y(239700));
+  $('body').setAttribute('y',end);
+  $('body').setAttribute('height',y(239800)-end);
+  $('leaderHigh').setAttribute('d','M107 '+h+' H174 L212 33');
+  $('leaderClose').setAttribute('d','M130 '+end+' H158 L205 155 H216');
+  $('highText').textContent='High   '+formatPrice(high);
+  $('closeText').textContent='Close  '+formatPrice(close);
+  $('chartDesc').textContent='Open 2398, high 2402, low 2397, close '+formatPrice(close)+'. The threshold is 2400.';
+}
+let step=0,auto=null;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const seconds=9;
+function pauseTour(){
+  clearInterval(auto);
+  auto=null;
+}
+function showLesson(){
+  const [,title,body,note]=lessons[step];
+  $('focusPoint').setAttribute('cx',[107,130,107,130,130][step]);
+  $('focusPoint').setAttribute('cy',[38,138,118,138,138][step]);
+  $('stepNumber').textContent='Step '+(step+1)+' of '+lessons.length;
+  $('question').textContent=title;
+  $('answer').textContent=body;
+  $('insight').textContent=note;
+  $('tourStatus').textContent=auto?'Auto · '+seconds+'s per step':step===lessons.length-1?'Complete':'Manual';
+  $('prevStep').disabled=step===0;
+  $('nextStep').disabled=step===lessons.length-1;
+  $('tourPlay').textContent=auto?'Pause':step===lessons.length-1?'Replay':'Play';
+  [...$('milestones').children].forEach((button,i)=>{
+    button.setAttribute('aria-current',i===step?'step':'false');
+    button.classList.toggle('complete',i<step);
+  });
+}
+function tourGo(i,play=false){
+  pauseTour();
+  step=i;
+  $('experiment').open=false;
+  testPrice(prices[0]);
+  if(play && step<lessons.length-1){
+    auto=setInterval(()=>{
+      step++;
+      if(step===lessons.length-1)pauseTour();
+      showLesson();
+    },seconds*1000);
+  }
+  showLesson();
+}
+lessons.forEach(([label],i)=>{
+  const b=node('button',label);
+  b.prepend(node('span',pad(i+1)+' '));
+  b.onclick=()=>tourGo(i);
+  $('milestones').append(b);
+});
+function testPrice(close){
+  illustrate(close);
+  const delta=close-240000;
+  $('result').textContent=delta>0?'Close rule passed by $0.50. A retest and the remaining risk checks are still required.':
+    delta===0?'Exactly equal. The rule says above, so confirmation is still pending.':
+    'Below by $0.50. The wick alone cannot confirm the break.';
+  [...$('prices').children].forEach((b,i)=>{
+    b.classList.toggle('active',prices[i]===close);
+    b.setAttribute('aria-pressed',String(prices[i]===close));
+  });
+}
+prices.forEach(price=>{
+  const b=node('button',formatPrice(price));
+  b.onclick=()=>testPrice(price);
+  $('prices').append(b);
+});
+$('experiment').ontoggle=()=>{
+  if($('experiment').open){
+    pauseTour();showLesson();testPrice(prices[0]);
+    $('question').textContent='Test a different closing price';
+    $('answer').textContent='The high stays at 2,402.00 in all three cases. Watch where the top of the green body finishes relative to the gold line.';
+    $('insight').textContent='This test changes only the closing-price rule.';
+    $('stepNumber').textContent='Interactive example';
+    $('tourStatus').textContent='Paused';
+  }else{testPrice(prices[0]);showLesson()}
+};
+$('tryNow').onclick=()=>{
+  $('experiment').open=true;
+  $('prices').firstChild.focus();
+  $('experiment').scrollIntoView({block:'nearest'});
+};
+$('tourPlay').onclick=()=>auto?tourGo(step):tourGo(step===lessons.length-1?0:step,true);
+$('prevStep').onclick=()=>tourGo(step-1);
+$('nextStep').onclick=()=>tourGo(step+1);
+$('startAgain').onclick=()=>tourGo(0,!motion.matches);
+$('seeGates').onclick=()=>{choose(0);view('lab');window.scrollTo(0,0)};
+function pauseForVisitor(){
+  if(auto){pauseTour();showLesson()}
+}
+motion.addEventListener('change',()=>{if(motion.matches)pauseForVisitor()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForVisitor()});
 const buttons=document.querySelectorAll('nav button');
 function view(id){
+  pauseForVisitor();
   jump(index);
   buttons.forEach(b=>{const selected=b.dataset.view===id;$(b.dataset.view).hidden=!selected;b.setAttribute('aria-pressed',String(selected))});
 }
 buttons.forEach(b=>b.onclick=()=>view(b.dataset.view));
-view('run');
+view('tour');
+tourGo(0,!motion.matches && !document.hidden);
 </script></body></html>

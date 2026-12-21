@@ -1,55 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" role="img" aria-labelledby="name desc">
-<title id="name">How the London–New York offline research preview works</title>
-<desc id="desc">Synthetic controller sequence, with a separate illustration of the second review barrier. No live requests, trading or production PDF.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 484" role="img" aria-labelledby="title desc">
+<title id="title">Why the London–New York system waits, in five steps</title>
+<desc id="desc">Fictional gold example. A high of 2402 crossed 2400 but the close of 2399.50 did not. The trigger remains pending. No live data.</desc>
 <style>
-text{font-family:Arial,sans-serif;fill:#eff6ff;font-size:19px}
-.mono{font-family:monospace;font-size:16px;fill:#a9c5d9}
-.gold{fill:#ffd078;font-weight:bold}
-.mint{fill:#67e2bf}
-.title{font-weight:bold;font-size:32px}
-@keyframes light{0%,18%{stroke:#ffcf72;fill:#263837}20%,100%{stroke:#32495d;fill:#112431}}
-@keyframes flow{to{stroke-dashoffset:-48}}
-@media(prefers-reduced-motion:no-preference){.node{animation:light 12s linear infinite}.flow{animation:flow 2.4s linear infinite}}
+text{font:20px Arial,sans-serif;fill:#c1d3e2}
+.heading{font-size:30px;fill:#fff;font-weight:bold}
+.mono{font:16px monospace}
+.gold{fill:#ffcf72}
+.mint{fill:#66e0be}
+.scene{opacity:0}
+.final{opacity:1}
+@keyframes scene{0%,19.98%{opacity:1}20%,100%{opacity:0}}
+@keyframes tick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+.scene{animation:scene 35s step-end infinite}
+.final{opacity:0}
+.tick{animation:tick 7s linear infinite;transform-origin:32px 0}
+}
 </style>
-<rect width="1120" height="440" rx="18" fill="#081520"/>
-<circle cx="39" cy="34" r="6" fill="#6ce4c2"/>
-<text x="55" y="40" class="mono">OFFLINE-PREVIEW/1   /   SYNTHETIC-001</text>
-<text x="1087" y="40" text-anchor="end" class="mono">SATENDER KUMAR   /   XAUUSD</text>
-<text x="32" y="89" class="title">Inside the London–New York research terminal</text>
-<path d="M50 171H1070" class="flow" fill="none" stroke="#69d3bc" stroke-width="3" stroke-dasharray="6 6"/>
-<g transform="translate(32 117)">
-<rect class="node" style="animation-delay:0.0s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
-<text x="15" y="26" class="mono mint">01</text>
-<text x="15" y="59" font-weight="bold">Intake</text>
-<text x="15" y="87" class="mono">Manual sample</text></g>
-<g transform="translate(247 117)">
-<rect class="node" style="animation-delay:2.4s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
-<text x="15" y="26" class="mono mint">02</text>
-<text x="15" y="59" font-weight="bold">Permissions</text>
-<text x="15" y="87" class="mono">Public → final</text></g>
-<g transform="translate(462 117)">
-<rect class="node" style="animation-delay:4.8s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
-<text x="15" y="26" class="mono mint">03</text>
-<text x="15" y="59" font-weight="bold">First review</text>
-<text x="15" y="87" class="mono">Lock input v1</text></g>
-<g transform="translate(677 117)">
-<rect class="node" style="animation-delay:7.199999999999999s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
-<text x="15" y="26" class="mono mint">04</text>
-<text x="15" y="59" font-weight="bold">Second review</text>
-<text x="15" y="87" class="mono">Check v1 again</text></g>
-<g transform="translate(892 117)">
-<rect class="node" style="animation-delay:9.6s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
-<text x="15" y="26" class="mono mint">05</text>
-<text x="15" y="59" font-weight="bold">Freeze</text>
-<text x="15" y="87" class="mono">JSON snapshot</text></g>
-<rect x="32" y="251" width="669" height="151" rx="10" fill="#050e15" stroke="#32495d"/>
-<text x="51" y="281" class="mono">CONTROLLER TRACE   /   SECOND CHECKPOINT</text>
-<text x="51" y="315" class="mono mint">06   REVIEW      evidence v1    reviewed v1</text>
-<text x="51" y="344" class="mono gold">07   Q2          evidence v1    review cleared</text>
-<text x="51" y="373" class="mono mint">08   REVIEW Q2   evidence v1    reviewed v1</text>
-<rect x="720" y="251" width="368" height="151" rx="10" fill="#112431" stroke="#32495d"/>
-<text x="739" y="281" class="mono">PRODUCTION HANDOFF</text>
-<text x="739" y="318" class="gold">Blocked by contract mismatch</text>
-<text x="739" y="350" class="mono">No external requests</text>
-<text x="739" y="376" class="mono">No verdict or orders</text>
+<rect width="1000" height="484" rx="18" fill="#081520"/>
+<text x="32" y="40" class="mono mint">LONDON–NEW YORK   /   XAUUSD</text>
+<text x="968" y="40" text-anchor="end" class="mono">GUIDED EXAMPLE · FICTIONAL PRICES</text>
+<rect x="32" y="59" width="936" height="3" fill="#304860"/>
+<rect class="tick" x="32" y="59" width="936" height="3" fill="#66e0be"/>
+<rect x="544" y="89" width="424" height="306" rx="14" fill="#102434"/>
+<text x="564" y="125" font-weight="bold">Gold · 15 minutes</text>
+<text x="948" y="125" text-anchor="end" class="mono">USD / oz</text>
+<path d="M562 157H948 M562 197H948 M562 237H948 M562 277H948 M562 317H948 M562 357H948" stroke="#284054"/>
+<path d="M648 157V357" stroke="#66e0be" stroke-width="4"/>
+<rect x="621" y="257" width="54" height="60" fill="#40c9a4"/>
+<path d="M562 237H948" stroke="#ffcf72" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M648 157H738 M675 257H697L730 281H738 M621 317H586 M648 357H738" fill="none" stroke="#9ab6c9"/>
+<text x="746" y="164" class="mint">High  2,402.00</text>
+<text x="746" y="226" class="gold">Rule  &gt; 2,400.00</text>
+<text x="746" y="288">Close  2,399.50</text>
+<text x="565" y="310" font-size="14">Open</text>
+<text x="746" y="364">Low  2,397.00</text>
+<text x="32" y="454" class="mono">01  Setup      02  Evidence      03  Review      04  Trigger      05  Result</text>
+
+<g class="scene " style="animation-delay:0s">
+<text x="32" y="119" class="mono gold">STEP 01 OF 05</text>
+<text x="32" y="171" class="heading">The price reached 2,402.</text>
+<text x="32" y="211" class="heading">Did it break above 2,400?</text>
+<text x="32" y="266">The example requires a 15-minute candle</text><text x="32" y="295">to finish above the gold line.</text>
+<rect x="32" y="328" width="480" height="55" rx="8" fill="#2d2a21"/>
+<text x="45" y="362" class="gold">Start with the rule, then check the price.</text>
+<circle cx="648" cy="157" r="7" fill="#081520" stroke="#ffcf72" stroke-width="3"/>
+</g>
+<g class="scene " style="animation-delay:7s">
+<text x="32" y="119" class="mono gold">STEP 02 OF 05</text>
+<text x="32" y="171" class="heading">Check the source.</text>
+<text x="32" y="211" class="heading">Is the candle complete?</text>
+<text x="32" y="266">Check the feed, the session and the time.</text><text x="32" y="295">An unfinished candle can still change.</text>
+<rect x="32" y="328" width="480" height="55" rx="8" fill="#2d2a21"/>
+<text x="45" y="362" class="gold">Use the final close from the same feed.</text>
+<circle cx="675" cy="257" r="7" fill="#081520" stroke="#ffcf72" stroke-width="3"/>
+</g>
+<g class="scene " style="animation-delay:14s">
+<text x="32" y="119" class="mono gold">STEP 03 OF 05</text>
+<text x="32" y="171" class="heading">Compare nine views.</text>
+<text x="32" y="211" class="heading">Can a vote decide?</text>
+<text x="32" y="266">The analysts weigh evidence for and against</text><text x="32" y="295">the idea. They may share the same data.</text>
+<rect x="32" y="328" width="480" height="55" rx="8" fill="#2d2a21"/>
+<text x="45" y="362" class="gold">A majority cannot override a missing check.</text>
+<circle cx="648" cy="237" r="7" fill="#081520" stroke="#ffcf72" stroke-width="3"/>
+</g>
+<g class="scene " style="animation-delay:21s">
+<text x="32" y="119" class="mono gold">STEP 04 OF 05</text>
+<text x="32" y="171" class="heading">Look at the close.</text>
+<text x="32" y="211" class="heading">The wick crossed the line.</text>
+<text x="32" y="266">The high reached 2,402.00. The candle</text><text x="32" y="295">finished at 2,399.50, below the rule.</text>
+<rect x="32" y="328" width="480" height="55" rx="8" fill="#2d2a21"/>
+<text x="45" y="362" class="gold">It missed the threshold by $0.50 per ounce.</text>
+<circle cx="675" cy="257" r="7" fill="#081520" stroke="#ffcf72" stroke-width="3"/>
+</g>
+<g class="scene final" style="animation-delay:28s">
+<text x="32" y="119" class="mono gold">STEP 05 OF 05</text>
+<text x="32" y="171" class="heading">Wait for confirmation.</text>
+<text x="32" y="211" class="heading">The close fell short.</text>
+<text x="32" y="266">A recheck still finds the trigger pending.</text><text x="32" y="295">Risk approval stays on hold.</text>
+<rect x="32" y="328" width="480" height="55" rx="8" fill="#2d2a21"/>
+<text x="45" y="362" class="gold">A price touch alone cannot pass this rule.</text>
+<circle cx="675" cy="257" r="7" fill="#081520" stroke="#ffcf72" stroke-width="3"/>
+</g>
 </svg>
