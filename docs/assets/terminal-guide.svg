@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" role="img" aria-labelledby="name desc">
+<title id="name">How the London–New York offline research preview works</title>
+<desc id="desc">Synthetic controller sequence, with a separate illustration of the second review barrier. No live requests, trading or production PDF.</desc>
+<style>
+text{font-family:Arial,sans-serif;fill:#eff6ff;font-size:19px}
+.mono{font-family:monospace;font-size:16px;fill:#a9c5d9}
+.gold{fill:#ffd078;font-weight:bold}
+.mint{fill:#67e2bf}
+.title{font-weight:bold;font-size:32px}
+@keyframes light{0%,18%{stroke:#ffcf72;fill:#263837}20%,100%{stroke:#32495d;fill:#112431}}
+@keyframes flow{to{stroke-dashoffset:-48}}
+@media(prefers-reduced-motion:no-preference){.node{animation:light 12s linear infinite}.flow{animation:flow 2.4s linear infinite}}
+</style>
+<rect width="1120" height="440" rx="18" fill="#081520"/>
+<circle cx="39" cy="34" r="6" fill="#6ce4c2"/>
+<text x="55" y="40" class="mono">OFFLINE-PREVIEW/1   /   SYNTHETIC-001</text>
+<text x="1087" y="40" text-anchor="end" class="mono">SATENDER KUMAR   /   XAUUSD</text>
+<text x="32" y="89" class="title">Inside the London–New York research terminal</text>
+<path d="M50 171H1070" class="flow" fill="none" stroke="#69d3bc" stroke-width="3" stroke-dasharray="6 6"/>
+<g transform="translate(32 117)">
+<rect class="node" style="animation-delay:0.0s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
+<text x="15" y="26" class="mono mint">01</text>
+<text x="15" y="59" font-weight="bold">Intake</text>
+<text x="15" y="87" class="mono">Manual sample</text></g>
+<g transform="translate(247 117)">
+<rect class="node" style="animation-delay:2.4s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
+<text x="15" y="26" class="mono mint">02</text>
+<text x="15" y="59" font-weight="bold">Permissions</text>
+<text x="15" y="87" class="mono">Public → final</text></g>
+<g transform="translate(462 117)">
+<rect class="node" style="animation-delay:4.8s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
+<text x="15" y="26" class="mono mint">03</text>
+<text x="15" y="59" font-weight="bold">First review</text>
+<text x="15" y="87" class="mono">Lock input v1</text></g>
+<g transform="translate(677 117)">
+<rect class="node" style="animation-delay:7.199999999999999s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
+<text x="15" y="26" class="mono mint">04</text>
+<text x="15" y="59" font-weight="bold">Second review</text>
+<text x="15" y="87" class="mono">Check v1 again</text></g>
+<g transform="translate(892 117)">
+<rect class="node" style="animation-delay:9.6s" width="196" height="110" rx="11" fill="#112431" stroke="#32495d" stroke-width="2"/>
+<text x="15" y="26" class="mono mint">05</text>
+<text x="15" y="59" font-weight="bold">Freeze</text>
+<text x="15" y="87" class="mono">JSON snapshot</text></g>
+<rect x="32" y="251" width="669" height="151" rx="10" fill="#050e15" stroke="#32495d"/>
+<text x="51" y="281" class="mono">CONTROLLER TRACE   /   SECOND CHECKPOINT</text>
+<text x="51" y="315" class="mono mint">06   REVIEW      evidence v1    reviewed v1</text>
+<text x="51" y="344" class="mono gold">07   Q2          evidence v1    review cleared</text>
+<text x="51" y="373" class="mono mint">08   REVIEW Q2   evidence v1    reviewed v1</text>
+<rect x="720" y="251" width="368" height="151" rx="10" fill="#112431" stroke="#32495d"/>
+<text x="739" y="281" class="mono">PRODUCTION HANDOFF</text>
+<text x="739" y="318" class="gold">Blocked by contract mismatch</text>
+<text x="739" y="350" class="mono">No external requests</text>
+<text x="739" y="376" class="mono">No verdict or orders</text>
+</svg>

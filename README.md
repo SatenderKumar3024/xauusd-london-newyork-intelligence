@@ -6,6 +6,24 @@
 
 [Architecture](docs/architecture.md) · [Runtime diagrams](#four-detailed-runtime-views) · [Evidence system](docs/evidence.md) · [Mathematical governance](docs/governance.md) · [Report architecture](docs/reporting.md) · [Requirements and compatibility](docs/traceability.md) · [Roadmap](ROADMAP.md)
 
+## Start here · Research terminal
+
+[![From manual evidence through two reviews to a frozen offline packet](docs/assets/terminal-guide.svg)](docs/demo/terminal.html)
+
+**[Download the interactive terminal](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/raw/refs/heads/main/docs/demo/terminal.html)** · [View HTML source](docs/demo/terminal.html) · [Controller code](src/ln_intelligence/terminal.py)
+
+Save the HTML file and open it in a browser. GitHub displays the animated overview here and the HTML as source. The downloaded file runs offline without installation.
+
+1. **Controller replay** — Press Play or select any of nine events. At step 7, watch the earlier review clear. Step 8 must review the latest evidence before it can freeze.
+2. **System map** — Follow the five prompts, T0–T10, nine specialist roles and proposed seven-page handoff. This tab explains the design, including stages that have no production implementation.
+3. **Gate lab** — Compare plan and current status for G01–G16. Switch among five synthetic cases to see why a pending condition, expiry and veto give different results. These are separate classifier tests.
+
+For **live local controller events**, run the following from a checkout after the [offline setup](#run-the-offline-research-preview). Press Enter to advance or omit `--step` for automatic pacing. The terminal prints actual transition times in UTC. It does not stream market data.
+
+~~~bash
+python -m ln_intelligence.terminal --step
+~~~
+
 ## Featured portfolio project — Project 06
 
 [![Gold AI Desk: offline gold research dashboard](project-06-ai-gold-dashboard/assets/dashboard-preview.svg)](project-06-ai-gold-dashboard/README.md)

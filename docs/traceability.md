@@ -53,3 +53,13 @@ These are findings, not authorization to revise the financial rules. Preserve bo
 ## Verification status
 
 Repository link targets and SVG XML are checked by automated preview tests. Offline authorization, timing, evidence, mathematics and supplied fixture governance have dedicated tests. Actual adapters, full production analytical orchestration, typed LN handoff and P2 rendering remain outstanding. Rendered visual appearance still needs independent inspection.
+
+## Terminal acceptance checks
+
+| Visitor view | Source of truth | Boundary |
+|---|---|---|
+| [Controller replay](demo/terminal.html) | [demo observer](../src/ln_intelligence/demo.py) and [events](../src/ln_intelligence/terminal.py) | Synthetic state changes, no external requests |
+| System map | [Earlier workflow design](architecture.md) | Explanatory stages only, no LN-H/1.1 compatibility claim |
+| Gate lab | [Classifier](../src/ln_intelligence/governance.py) and [fixture tests](../tests/test_terminal.py) | Separate synthetic cases, never a verdict on the captured run |
+
+The regression test compares the embedded JSON to fresh Python results, including every event, the frozen envelope and the five case outputs. Existing release gates remain in force.

@@ -13,20 +13,25 @@ from .snapshot import freeze, verify
 from .report import render_html
 
 
-def demo():
+def demo(*, on_event=None):
+    """Notify an optional observer after each successful synthetic event."""
     now = datetime(2026,1,15,13,0,tzinfo=UTC)
     control = Controller("SYNTHETIC-001")
     register = Register(control)
     register.add(Evidence("E-demo-1","W01",Channel.MANUAL,"synthetic fixture","XAUUSD",
                           "USD/oz",now,now,now,"100",Status.DIRECT,"fixture-1","MID"))
-    control.authorize_website()
-    control.end_website()
-    control.authorize_final()
-    control.freeze_q1()
-    control.initial_review()
-    control.begin_q2()
-    control.final_review()
-    control.freeze()
+    def notify():
+        if on_event is not None:
+            on_event(control.events[-1], control.phase.value,
+                     control.evidence_version, control.reviewed_version)
+
+    notify()
+    for action in (control.authorize_website, control.end_website,
+                   control.authorize_final, control.freeze_q1,
+                   control.initial_review, control.begin_q2,
+                   control.final_review, control.freeze):
+        action()
+        notify()
     ids = tuple(f"S{i:02d}" for i in range(1,10))
     packet = {"schema_version": CONTRACT, "data_kind":"SYNTHETIC", "run_id":control.run_id,
               "phase":control.phase.value,"events":control.events,

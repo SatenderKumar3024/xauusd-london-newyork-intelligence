@@ -38,3 +38,9 @@ The example freezes a deterministic local event sequence and calculates a winter
 ## Verification
 
 The [unit tests](../tests/) cover authorization, state changes, summer/winter and staggered DST, evidence chronology, conflicts and freshness, weighted math, long/short geometry, gates, same-version manager and risk records, snapshot integrity and report generation. Documentation tests parse SVG XML and verify relative link targets. [CI runs and artifacts](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/actions/workflows/ci.yml) provide actual execution evidence. Preview tests do not validate production requirements.
+
+## Using the terminal
+
+After installation, run `python -m ln_intelligence.terminal --step` for manual pacing, or use `--delay 0.5` to print each local event half a second apart. No market requests are issued. The recorded [HTML walkthrough](demo/terminal.html) can be downloaded and opened offline. Browser steps are controller events, distinct from T0–T10 in the design tab.
+
+After intentionally changing a fixture, run `python tests/test_terminal.py` from the installed checkout to rebuild the embedded examples, review the diff, then run `python -m unittest discover -s tests -v`. Unit test discovery never regenerates the examples.

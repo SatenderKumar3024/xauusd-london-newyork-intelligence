@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>XAU/USD · London–New York research terminal</title>
+<style>
+:root{color-scheme:dark;--bg:#08121c;--panel:#101f2c;--edge:#2b4051;--ink:#f0f6fa;--soft:#aac0d1;--gold:#ffcf72;--mint:#66e0be;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:24px 4%}header,.row,.tools,nav,.track{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+small,.tag,code,time{font:13px/1.45 var(--mono);color:var(--soft)}.tag{letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.04em}h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.025em}h3{font-size:18px}p{color:var(--soft);margin:8px 0 14px}strong,b{color:var(--gold)}
+nav{margin:22px 0 16px;border-bottom:1px solid var(--edge);gap:0}button,select{cursor:pointer;font:14px system-ui,sans-serif;font-weight:600;padding:10px 15px;border-radius:7px;border:1px solid var(--edge);color:var(--ink);background:#152938}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible{outline:3px solid var(--gold)}button:disabled{opacity:.45;cursor:default}nav button{border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--soft)}nav button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:31% minmax(0,1fr);gap:16px}.panel,article,aside{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:20px;min-width:0}
+#steps{display:grid;gap:5px;margin-top:12px}#steps button{display:flex;align-items:center;gap:13px;padding:10px;background:transparent;text-align:left;border-color:transparent;color:var(--soft)}#steps span{font:14px var(--mono);color:var(--mint)}#steps button[aria-current=step],button.active{color:var(--ink);border-color:#488e80;background:#163b3d}#steps button:hover{background:#193544}
+.action{background:var(--gold);color:#152232;border-color:var(--gold)}#detail{min-height:54px}progress{display:block;width:100%;height:8px;accent-color:var(--mint);margin:15px 0 18px}
+.track{gap:4px;flex-wrap:nowrap;margin:20px 0}.track div{flex:1;padding:15px 4px;text-align:center;background:#0a1723;border-radius:7px;font-size:14px;color:var(--soft);border:1px solid var(--edge)}.track .selected{border-color:var(--gold);color:var(--gold);background:#30291e}.track .done{color:var(--mint)}.track i{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stats div{border-left:2px solid var(--mint);padding:5px 10px}.stats b{font:700 18px var(--mono);display:block;color:var(--ink);margin-top:5px}
+#log{font:13px/1.8 var(--mono);height:126px;background:#07111a;padding:12px;overflow:auto;border-radius:7px;color:var(--mint);white-space:pre-wrap}
+.tools{margin:18px 0 0;gap:8px}#date{margin-top:16px}footer{margin:17px 0;color:var(--soft);font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.cards h3{margin:6px 0}.cards p{font-size:15px;margin-bottom:0}.cards article{padding:16px}.cards .selected{border-color:var(--gold)}
+table{border-collapse:collapse;width:100%;text-align:left;margin-top:12px}th,td{padding:10px;border-bottom:1px solid var(--edge);font-size:14px}th{color:var(--soft)}.ok{color:var(--mint)}.warn{color:var(--gold)}summary{cursor:pointer;color:var(--mint);padding:8px 0}pre{overflow:auto;max-height:320px;color:var(--soft);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:380px){.track{display:grid;grid-template-columns:1fr 1fr}.stats{overflow-wrap:anywhere}}
+@media(max-width:800px){.grid,.cards{grid-template-columns:1fr}aside{order:2}#steps{grid-template-columns:1fr 1fr}main{padding:16px 3%}.panel,aside{padding:14px}.track div{font-size:12px}.track i{display:none}.stats b{font-size:14px}.stats{gap:2px}.stats div{padding:3px 5px}nav button,button,select{font-size:13px;padding:9px}th,td{font-size:12px;padding:7px 3px}#steps button{padding:4px;gap:5px}#log{font-size:11px}}
+</style></head><body><main>
+<header><div><span class="tag">XAU/USD &nbsp; / &nbsp; RESEARCH TERMINAL</span><h1>London–New York</h1></div>
+<div><small>LOCAL CLOCKS · NOW</small><br><time id="clock"></time></div></header>
+<nav aria-label="Views"><button data-view="run">01 &nbsp; Controller replay</button><button data-view="guide">02 &nbsp; System map</button><button data-view="lab">03 &nbsp; Gate lab</button></nav>
+<section id="run">
+<div class="grid"><aside><div class="row"><span class="tag">Event sequence</span><small>09 STEPS</small></div><div id="steps"></div></aside>
+<div class="panel"><div class="row"><span class="tag" id="position"></span><small id="mode"></small></div>
+<progress id="progress" max="9" aria-label="Replay progress"></progress>
+<div aria-live="polite"><h2 id="title"></h2><p id="detail"></p></div>
+<div class="track" id="track"></div>
+<div class="stats"><div><small>Phase</small><b id="phase"></b></div><div><small>Evidence</small><b id="version"></b></div><div><small>Reviewed</small><b id="reviewed"></b></div></div>
+<div id="log" tabindex="0" aria-label="Controller event log"></div>
+<div class="tools"><button id="play" class="action">Play</button><button id="back">Back</button><button id="next">Next</button><button id="reset">Reset</button>
+<select id="speed" aria-label="Playback speed"><option value="5500">1x</option><option value="2750">2x</option><option value="11000">0.5x</option></select></div>
+</div></div>
+<p id="date"></p><details><summary>Inspect the frozen demo packet</summary><pre id="packet"></pre></details>
+</section>
+<section id="guide" hidden><div class="panel"><span class="tag">DESIGN GUIDE · FIVE PROMPTS</span><h2>Where the evidence goes</h2>
+<p>Prompt 01 collects manual evidence. Prompt 02 adds authorized public sources. Prompt 05 starts the final run. Prompt 03 evaluates the evidence. Prompt 04 renders a frozen decision.</p>
+<div id="map" class="cards"></div>
+<details><summary>What do the nine specialists examine?</summary><p>Regional news · Macro and derivatives · Higher timeframes · Intraday price action · Market structure · Liquidity · London–New York behavior · Order flow · Quantitative analysis and volume profile.</p>
+<p>Each role gives evidence and counterevidence. Roles can share observations, so nine opinions need not be independent. Ten domain scores summarize direction separately.</p></details>
+<details><summary>What reaches the seven-page report?</summary><p>Cover → Analyst review → Market bias → Calendar and sessions → Liquidity and swings → Buy/sell activation → M15 terminal. Q40 checks the rendered report. The offline package stops before this production interface.</p></details></div></section>
+<section id="lab" hidden><div class="panel"><span class="tag">SYNTHETIC TEST CASES · SEPARATE FROM THE REPLAY</span><h2>Can the candidate proceed?</h2>
+<p>Choose a fixture to see the Python classifier’s recorded output. Each row separates the plan design from its current conditions. No real market facts are asserted.</p>
+<div class="tools" id="choices"></div><div aria-live="polite"><h2 id="outcome" style="margin-top:18px;color:var(--gold)"></h2><p id="reason"></p></div>
+<table><thead><tr><th>Gate</th><th>Check</th><th>Plan</th><th>Current</th></tr></thead><tbody id="gates"></tbody></table>
+<details><summary>Why does entry price matter?</summary><p>Separate gross-only geometry example. The simulated long zone is 100–102, the stop is 98 and the targets are 104 and 106. The upper edge carries the most risk.</p>
+<table><thead><tr><th>Entry</th><th>Risk / oz</th><th>TP1</th><th>TP2</th></tr></thead><tbody id="geometry"></tbody></table></details></div></section>
+<footer>Offline educational preview · Synthetic inputs · No quotes, external requests, orders or production PDF.</footer>
+</main>
+<script id="data" type="application/json">{
+  "events": [
+    {
+      "event": "RECORD 01A",
+      "phase": "STANDBY",
+      "version": 1,
+      "reviewed": null,
+      "title": "Register evidence",
+      "detail": "One manual sample enters the register. Its original price and source stay attached."
+    },
+    {
+      "event": "WEBSITE",
+      "phase": "WEBSITE",
+      "version": 1,
+      "reviewed": null,
+      "title": "Open website scope",
+      "detail": "Mode W allows public evidence only. The offline adapter makes no requests."
+    },
+    {
+      "event": "STANDBY",
+      "phase": "STANDBY",
+      "version": 1,
+      "reviewed": null,
+      "title": "Return to standby",
+      "detail": "Website scope closes. The existing evidence remains available."
+    },
+    {
+      "event": "FINAL",
+      "phase": "FINAL",
+      "version": 1,
+      "reviewed": null,
+      "title": "Authorize review",
+      "detail": "The fixture exercises the final permission check. No external service is enabled."
+    },
+    {
+      "event": "Q1",
+      "phase": "Q1",
+      "version": 1,
+      "reviewed": null,
+      "title": "Lock the first input",
+      "detail": "The controller stops accepting evidence until the second review window."
+    },
+    {
+      "event": "REVIEW",
+      "phase": "REVIEW",
+      "version": 1,
+      "reviewed": 1,
+      "title": "Review version 1",
+      "detail": "The controller records the reviewed version. No analyst votes are supplied."
+    },
+    {
+      "event": "Q2",
+      "phase": "Q2",
+      "version": 1,
+      "reviewed": null,
+      "title": "Reopen evidence",
+      "detail": "The earlier review is cleared. Even unchanged evidence needs another review."
+    },
+    {
+      "event": "REVIEW Q2",
+      "phase": "Q2",
+      "version": 1,
+      "reviewed": 1,
+      "title": "Recheck the version",
+      "detail": "The reviewed and current versions must match before the controller can freeze."
+    },
+    {
+      "event": "FROZEN",
+      "phase": "FROZEN",
+      "version": 1,
+      "reviewed": 1,
+      "title": "Freeze the preview",
+      "detail": "The event history closes. The demo now builds its synthetic report packet."
+    }
+  ],
+  "result": {
+    "packet": {
+      "Q40": "PENDING_RENDER",
+      "actual_requests": [],
+      "alignment": {
+        "alignment": null,
+        "configured_count": 9,
+        "count": 0,
+        "count_coverage": "0",
+        "weight_coverage": "0"
+      },
+      "coverage": {
+        "attempt_percent": "0",
+        "attempted": 0,
+        "required": 2,
+        "usable": 1,
+        "usable_percent": "50"
+      },
+      "data_kind": "SYNTHETIC",
+      "events": [
+        "RECORD 01A",
+        "WEBSITE",
+        "STANDBY",
+        "FINAL",
+        "Q1",
+        "REVIEW",
+        "Q2",
+        "REVIEW Q2",
+        "FROZEN"
+      ],
+      "evidence_ids": [
+        "E-demo-1"
+      ],
+      "geometry_example": {
+        "conservative": "U",
+        "cost_status": "GROSS_ONLY",
+        "execution_authorized": false,
+        "rows": {
+          "E": {
+            "gross_rr": [
+              "1",
+              "1.6666666666666666666666666666666666666666666666667"
+            ],
+            "rewards": [
+              "3",
+              "5"
+            ],
+            "risk": "3"
+          },
+          "L": {
+            "gross_rr": [
+              "2",
+              "3"
+            ],
+            "rewards": [
+              "4",
+              "6"
+            ],
+            "risk": "2"
+          },
+          "U": {
+            "gross_rr": [
+              "0.5",
+              "1"
+            ],
+            "rewards": [
+              "2",
+              "4"
+            ],
+            "risk": "4"
+          }
+        },
+        "width": "2"
+      },
+      "market_verdict": null,
+      "phase": "FROZEN",
+      "production_status": "BLOCKED_INCOMPATIBLE_SPECIFICATIONS",
+      "run_id": "SYNTHETIC-001",
+      "schema_version": "OFFLINE-PREVIEW/1",
+      "session": {
+        "convention": "EARLIER-MASTER-REFERENCE",
+        "is_trading_authorization": false,
+        "overlap": {
+          "America/New_York": [
+            "2026-01-15T08:00:00-05:00",
+            "2026-01-15T12:00:00-05:00"
+          ],
+          "Asia/Kolkata": [
+            "2026-01-15T18:30:00+05:30",
+            "2026-01-15T22:30:00+05:30"
+          ],
+          "UTC": [
+            "2026-01-15T13:00:00+00:00",
+            "2026-01-15T17:00:00+00:00"
+          ]
+        },
+        "research": {
+          "America/New_York": [
+            "2026-01-15T07:30:00-05:00",
+            "2026-01-15T08:00:00-05:00"
+          ],
+          "Asia/Kolkata": [
+            "2026-01-15T18:00:00+05:30",
+            "2026-01-15T18:30:00+05:30"
+          ],
+          "UTC": [
+            "2026-01-15T12:30:00+00:00",
+            "2026-01-15T13:00:00+00:00"
+          ]
+        },
+        "target_date": "2026-01-15",
+        "venue_availability": "UNKNOWN"
+      }
+    },
+    "sha256": "8563c730aaa9fa651fcd48e43ccdae8fab05253b306f14e0d79a00efd7f577f5",
+    "serialization": "OFFLINE-PREVIEW-CANON/1"
+  },
+  "cases": [
+    {
+      "name": "Pending trigger",
+      "reason": "G05 is pending. A wick alone cannot satisfy this fixture’s close rule. CRM approval stays pending.",
+      "verdict": "WAIT FOR CONFIRMATION",
+      "rows": [
+        [
+          "G01",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G02",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G03",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G04",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G05",
+          "PASS",
+          "PENDING"
+        ],
+        [
+          "G06",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G07",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G08",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G09",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G10",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G11",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G12",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G13",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G14",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G15",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G16",
+          "PASS",
+          "PENDING"
+        ]
+      ]
+    },
+    {
+      "name": "Expired",
+      "reason": "G13 fails because the candidate expired. No replacement is tested.",
+      "verdict": "NO TRADE",
+      "rows": [
+        [
+          "G01",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G02",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G03",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G04",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G05",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G06",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G07",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G08",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G09",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G10",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G11",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G12",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G13",
+          "PASS",
+          "FAIL"
+        ],
+        [
+          "G14",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G15",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G16",
+          "PASS",
+          "FAIL"
+        ]
+      ]
+    },
+    {
+      "name": "Risk veto",
+      "reason": "Even matching manager votes cannot override the independent G16 veto.",
+      "verdict": "NO TRADE",
+      "rows": [
+        [
+          "G01",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G02",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G03",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G04",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G05",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G06",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G07",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G08",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G09",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G10",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G11",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G12",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G13",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G14",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G15",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G16",
+          "PASS",
+          "FAIL"
+        ]
+      ]
+    },
+    {
+      "name": "Long example",
+      "reason": "This fixture supplies matching long votes and all required approvals.",
+      "verdict": "LONG",
+      "rows": [
+        [
+          "G01",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G02",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G03",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G04",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G05",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G06",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G07",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G08",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G09",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G10",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G11",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G12",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G13",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G14",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G15",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G16",
+          "PASS",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "name": "Short example",
+      "reason": "A separate short fixture supplies matching short votes and all required approvals.",
+      "verdict": "SHORT",
+      "rows": [
+        [
+          "G01",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G02",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G03",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G04",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G05",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G06",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G07",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G08",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G09",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G10",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G11",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G12",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G13",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G14",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G15",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "G16",
+          "PASS",
+          "PASS"
+        ]
+      ]
+    }
+  ]
+}</script>
+<script>
+const $ = id => document.getElementById(id);
+const {events,result,cases} = JSON.parse($('data').textContent);
+const packet = result.packet;
+function node(tag, text, cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text; el.className=cls; return el;
+}
+function clock(){
+  const now=new Date();
+  $('clock').textContent=['Europe/London','America/New_York','Asia/Kolkata'].map((timeZone,i)=>
+    ['LDN','NY','IST'][i]+' '+now.toLocaleTimeString('en-GB',{timeZone,hour12:false})).join('   ·   ');
+}
+clock();setInterval(clock,1000);
+const range=zone=>packet.session.overlap[zone].map(t=>t.slice(11,16)).join('–');
+$('date').textContent='Recorded fixture · '+packet.session.target_date+' · Reference overlap '+range('America/New_York')+' ET / '+range('Asia/Kolkata')+' IST. Only the clocks above show the present time.';
+$('packet').textContent=JSON.stringify(result,null,2);
+let index=0,timer=null;
+const stages=['Intake','Permissions','Review','Recheck','Freeze'];
+const group=[0,1,1,1,2,2,3,3,4];
+const pad=n=>String(n).padStart(2,'0');
+events.forEach((item,i)=>{
+  const button=node('button',item.title);
+  button.prepend(node('span',pad(i+1)));
+  button.onclick=()=>jump(i);
+  $('steps').append(button);
+});
+function paint(){
+  const current=events[index];
+  $('title').textContent=current.title;
+  $('detail').textContent=current.detail;
+  $('position').textContent='STEP '+pad(index+1)+' / '+events.length+' · SYNTHETIC';
+  $('mode').textContent=timer?'PLAYING':index===events.length-1?'COMPLETE':'PAUSED';
+  $('progress').value=index+1;
+  $('phase').textContent=current.phase;
+  $('version').textContent='v'+current.version;
+  $('reviewed').textContent=current.reviewed===null?'—':'v'+current.reviewed;
+  $('track').replaceChildren();
+  stages.forEach((s,i)=>{
+    if(i) $('track').append(node('i','→'));
+    $('track').append(node('div',s,i===group[index]?'selected':i<group[index]?'done':''));
+  });
+  [...$('steps').children].forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'));
+  $('log').textContent=events.slice(0,index+1).map((e,i)=>pad(i+1)+'  '+e.event.padEnd(12)+' → '+e.phase+'   /   review '+(e.reviewed??'—')).join('\n');
+  if(index===events.length-1) $('log').textContent+='\n'+packet.production_status+'\n'+packet.coverage.usable+'/'+packet.coverage.required+' fields usable · '+packet.alignment.count+' assessed votes · no market verdict';
+  $('log').scrollTop=$('log').scrollHeight;
+  $('back').disabled=index===0;
+  $('next').disabled=index===events.length-1;
+  $('play').textContent=timer?'Pause':index===events.length-1?'Replay':'Play';
+}
+function stop(){clearInterval(timer);timer=null}
+function jump(i){stop();index=i;paint()}
+function play(){
+  if(timer){jump(index);return}
+  if(index===events.length-1)index=0;
+  timer=setInterval(()=>{index++;if(index===events.length-1)stop();paint()},Number($('speed').value));
+  paint();
+}
+$('play').onclick=play;
+$('next').onclick=()=>jump(index+1);
+$('back').onclick=()=>jump(index-1);
+$('reset').onclick=()=>jump(0);
+$('speed').onchange=()=>{if(timer){stop();play()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)jump(index)});
+const guide=[
+ ['T0–T1','Collect','Combine manual and public evidence in A. Authorized read-only sources would supply B. External adapters are disabled.'],
+ ['T2','Qualify','Check source, timing, duplicate observations and conflicts. Freeze the first evidence version for review.'],
+ ['T3–T4','Set context','Calculate the dated session window. Review news, price structure, liquidity and order flow where supported.'],
+ ['T5–T7','Challenge the thesis','Compare nine specialist views, opposing cases and ten domains. The offline run has no actual votes.'],
+ ['T8','Test the plan','Check both zone edges, preferred entry, stop, two targets and expiry. Open Gate lab for a numeric example.'],
+ ['T9','Review again','Strategy and math managers review. Refresh evidence, repeat affected work and obtain independent risk review.'],
+ ['T10','Freeze and audit','Pass one dated version to reporting. The preview freezes JSON. The production handoff still requires matching specifications.']
+];
+guide.forEach(([code,title,body])=>{
+  const card=node('article','');card.append(node('small',code,'tag'),node('h3',title),node('p',body));$('map').append(card);
+});
+const labels=['Feed identity','Freshness','Session','Structure','Trigger and retest','Entry zone','Stop','Targets','Arithmetic','Execution costs','Event risk','Evidence','Grade and expiry','Strategy · CEMM','Math · CQMDM','Risk · CRM'];
+function choose(i){
+  const item=cases[i];
+  [...$('choices').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j))});
+  $('outcome').textContent=item.verdict+' · test case';
+  $('reason').textContent=item.reason;
+  $('gates').replaceChildren();
+  item.rows.forEach(([key,plan,current],j)=>{
+    const tr=node('tr','');tr.append(node('td',key),node('td',labels[j]));
+    for(const state of [plan,current])tr.append(node('td',state,state==='PASS'?'ok':'warn'));
+    $('gates').append(tr);
+  });
+}
+cases.forEach((item,i)=>{const b=node('button',item.name);b.onclick=()=>choose(i);$('choices').append(b)});
+choose(0);
+['L','E','U'].forEach((k,i)=>{
+  const row=packet.geometry_example.rows[k],tr=node('tr','');
+  [100+i,row.risk,...row.gross_rr.map(r=>Number(r).toFixed(2)+'R')].forEach(x=>tr.append(node('td',x)));
+  $('geometry').append(tr);
+});
+const buttons=document.querySelectorAll('nav button');
+function view(id){
+  jump(index);
+  buttons.forEach(b=>{const selected=b.dataset.view===id;$(b.dataset.view).hidden=!selected;b.setAttribute('aria-pressed',String(selected))});
+}
+buttons.forEach(b=>b.onclick=()=>view(b.dataset.view));
+view('run');
+</script></body></html>
