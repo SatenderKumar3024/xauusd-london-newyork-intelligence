@@ -1,22 +1,57 @@
-# XAU/USD London–New York Market Intelligence
+# XAU/USD · London–New York research terminal
 
-**Manual research · Evidence engineering · Quantitative decision governance · Institutional reporting**
+**Would you count a price touch as a breakout?** Watch this five-step example. It plays here automatically in browsers that support animation. All prices are fictional.
 
-> **Offline research preview — not a live engine.** The architecture now includes executable local authorization, reference-session timing, evidence records, mathematical and risk checks, and a deterministic synthetic JSON/HTML report. Actual data retrieval, analyst assessments and the compatible LN V1.2 production PDF remain blocked. No market research is activated by opening this repository.
+![Gold reached 2,402 but closed at 2,399.50. The example requires a close above 2,400, so the decision is WAIT.](docs/assets/terminal-guide.svg)
 
-[Architecture](docs/architecture.md) · [Runtime diagrams](#four-detailed-runtime-views) · [Evidence system](docs/evidence.md) · [Mathematical governance](docs/governance.md) · [Report architecture](docs/reporting.md) · [Requirements and compatibility](docs/traceability.md) · [Roadmap](ROADMAP.md)
+**Why wait?** The thin line shows how high gold traded. The green body shows where it closed. The example requires a close above 2,400.00. It closed $0.50 short. Even if every analyst favored a rise, the price check would still be pending.
 
-## Start here · Research terminal
+### Try it here
 
-[![From manual evidence through two reviews to a frozen offline packet](docs/assets/terminal-guide.svg)](docs/demo/terminal.html)
+The rule requires a completed 15-minute candle to close **above 2,400.00**. Keep the same high of 2,402.00. Select a closing price to reveal the result.
 
-**[Download the interactive terminal](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/raw/refs/heads/main/docs/demo/terminal.html)** · [View HTML source](docs/demo/terminal.html) · [Controller code](src/ln_intelligence/terminal.py)
+<details>
+<summary><b>Close at 2,399.50</b> · Does the wick count?</summary>
 
-Save the HTML file and open it in a browser. GitHub displays the animated overview here and the HTML as source. The downloaded file runs offline without installation.
+**Wait.** The candle traded above the line but finished $0.50 below it. The high alone cannot confirm this setup.
 
-1. **Controller replay** — Press Play or select any of nine events. At step 7, watch the earlier review clear. Step 8 must review the latest evidence before it can freeze.
-2. **System map** — Follow the five prompts, T0–T10, nine specialist roles and proposed seven-page handoff. This tab explains the design, including stages that have no production implementation.
-3. **Gate lab** — Compare plan and current status for G01–G16. Switch among five synthetic cases to see why a pending condition, expiry and veto give different results. These are separate classifier tests.
+</details>
+
+<details>
+<summary><b>Close at 2,400.00</b> · Is touching the line enough?</summary>
+
+**Wait.** Equal to the threshold is different from strictly above it. This setup still needs a higher close.
+
+</details>
+
+<details>
+<summary><b>Close at 2,400.50</b> · Is the entry approved?</summary>
+
+**Only the close test passes.** The price finished $0.50 above the line. A required retest, timing, costs and risk approval still need checking.
+
+</details>
+
+### Explore the browser terminal
+
+**[Get the interactive walkthrough](https://github.com/SatenderKumar3024/xauusd-london-newyork-intelligence/raw/refs/heads/main/docs/demo/terminal.html)** · [Read the architecture](docs/architecture.md) · [See the code](docs/demo/terminal.html)
+
+Save the linked HTML file and open it in your browser. The five-step tour starts automatically unless you prefer reduced motion. Choose **Try a different close** to test 2,399.50, 2,400.00 and 2,400.50. Only the last passes this particular price rule. Other checks still apply.
+
+## How the research works
+
+| Stage | What happens |
+|---|---|
+| 1 · Collect | Keep the source, timestamp and price with each observation. Public research requires permission. |
+| 2 · Check | Compare the evidence and set aside stale or conflicting records. |
+| 3 · Analyze | Nine specialist roles examine the setup and competing explanations. |
+| 4 · Recheck | Review the evidence again. Revisit affected conclusions before the risk decision. |
+| 5 · Report | Preserve one dated result. The local preview produces a synthetic JSON packet and an HTML report. |
+
+The walkthrough explains the design. The **Technical replay** tab shows what the Python preview actually did. Its synthetic run has no analyst votes or market verdict. **Test the rules** uses separate examples for the 16 checks. The city clocks show current time. No quotes, orders or market monitoring are active.
+
+[Evidence](docs/evidence.md) · [Decision rules](docs/governance.md) · [Report design](docs/reporting.md) · [Compatibility limits](docs/traceability.md) · [Roadmap](ROADMAP.md)
+
+## Run the technical replay
 
 For **live local controller events**, run the following from a checkout after the [offline setup](#run-the-offline-research-preview). Press Enter to advance or omit `--step` for automatic pacing. The terminal prints actual transition times in UTC. It does not stream market data.
 

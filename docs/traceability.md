@@ -63,3 +63,5 @@ Repository link targets and SVG XML are checked by automated preview tests. Offl
 | Gate lab | [Classifier](../src/ln_intelligence/governance.py) and [fixture tests](../tests/test_terminal.py) | Separate synthetic cases, never a verdict on the captured run |
 
 The regression test compares the embedded JSON to fresh Python results, including every event, the frozen envelope and the five case outputs. Existing release gates remain in force.
+
+The README animation and browser introduction use the same hand-authored teaching example. Verify below, equal and above the threshold separately. The first two stay pending. The last passes only the close condition. None of the three is a market verdict.

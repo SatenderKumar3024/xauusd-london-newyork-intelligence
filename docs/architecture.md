@@ -71,3 +71,5 @@ The offline demo calls an optional observer after each successful controller act
 The browser replays a checked-in capture of that sequence. Only the city clocks use the visitor’s clock. The map describes intended responsibilities. The gate examples independently exercise the Python classifier on supplied synthetic assertions. No browser action grants permissions, requests data or calls a broker.
 
 The production sequence remains conditional. A changed input at Q2 requires revalidation of affected analysis before risk review. The controller demonstrates the version barrier, but does not perform market retrieval, analyst assessments or production rendering.
+
+The opening tour follows one hypothetical candle. A comparison in integer cents tests only whether the closing price exceeds 2,400.00. Neither the example nor its controls write into the controller, votes, risk checks or frozen packet. The replay and gate tabs remain separate.

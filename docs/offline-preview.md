@@ -44,3 +44,5 @@ The [unit tests](../tests/) cover authorization, state changes, summer/winter an
 After installation, run `python -m ln_intelligence.terminal --step` for manual pacing, or use `--delay 0.5` to print each local event half a second apart. No market requests are issued. The recorded [HTML walkthrough](demo/terminal.html) can be downloaded and opened offline. Browser steps are controller events, distinct from T0–T10 in the design tab.
 
 After intentionally changing a fixture, run `python tests/test_terminal.py` from the installed checkout to rebuild the embedded examples, review the diff, then run `python -m unittest discover -s tests -v`. Unit test discovery never regenerates the examples.
+
+The browser opens a five-step example at nine seconds per step. Pause, select a step or switch tabs to stop automatic progress. With reduced motion, start manually. The README illustration loops in supported viewers. Select Technical replay for the recorded events, or Test the rules for the classifier examples.
